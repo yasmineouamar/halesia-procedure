@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#5A9E1B;--gl:#EAF3DE;--gd:#3A6E0A;--r:#DC2626;--rl:#FEE2E2;--o:#D97706;--ol:#FEF3C7;--b:#1A6AAB;--bg:#EFEFEA;--card:#fff;--bd:#E0E0D8;--tx:#111;--tx2:#444;--tx3:#888}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);padding:16px}
+
+.page-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--tx3);margin-bottom:4px}
+.page-s{font-size:12px;color:var(--tx2);margin-bottom:20px}
+
+.anim-card{background:var(--card);border-radius:20px;margin-bottom:16px;overflow:hidden;border:2px solid var(--bd)}
+.anim-card.danger{border-color:#FCA5A5;border-left:5px solid var(--r)}
+.anim-card.warn{border-color:#FCD34D;border-left:5px solid var(--o)}
+.anim-card.info{border-color:#B5D4F4;border-left:5px solid var(--b)}
+
+.card-hd{padding:13px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px}
+.hd-badge{font-size:10px;font-weight:800;padding:4px 10px;border-radius:20px}
+.br{background:var(--rl);color:var(--r)}.bo{background:var(--ol);color:var(--o)}.bb{background:#E6F1FB;color:var(--b)}
+.hd-info{flex:1}
+.hd-title{font-size:15px;font-weight:800;color:var(--tx)}
+.hd-sub{font-size:11px;color:var(--tx3);margin-top:1px}
+.hd-ref{font-size:10px;font-weight:600;background:var(--bg);color:var(--tx3);padding:3px 8px;border-radius:20px}
+
+.anim-bg{background:#111;display:flex;align-items:center;justify-content:center;padding:18px;min-height:170px}
+
+.card-body{padding:14px 16px}
+.rule{font-size:14px;font-weight:800;margin-bottom:7px}
+.desc{font-size:12px;color:var(--tx2);line-height:1.65;margin-bottom:12px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.do{border-radius:12px;padding:9px 11px;font-size:12px;font-weight:600;display:flex;align-items:flex-start;gap:5px}
+.dok{background:var(--gl);border:1.5px solid #C0DD97;color:var(--gd)}
+.don{background:var(--rl);border:1.5px solid #FCA5A5;color:var(--r)}
+
+/* ── ANIMATIONS ── */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes flow{0%,100%{stroke-dashoffset:50}50%{stroke-dashoffset:0}}
+@keyframes slide-down{0%,100%{transform:translateY(-12px);opacity:0}40%,65%{transform:translateY(0);opacity:1}}
+@keyframes slide-up{0%{transform:translateY(0)}100%{transform:translateY(-4px)}}
+@keyframes check-pop{0%,60%{transform:scale(0);opacity:0}75%{transform:scale(1.3);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes spin-saw{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes measure-extend{0%,100%{width:0}50%{width:90px}}
+@keyframes arm-press{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+@keyframes rivet-appear{0%,40%{opacity:0;transform:scale(0)}60%,100%{opacity:1;transform:scale(1)}}
+@keyframes gabtest{0%,100%{transform:translateY(-8px);opacity:0}35%,70%{transform:translateY(0);opacity:1}}
+@keyframes roll-move{0%{transform:translateX(0)}100%{transform:translateX(6px)}}
+@keyframes roller-spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes profile-slide{0%,100%{transform:translateX(-5px)}50%{transform:translateX(0)}}
+@keyframes test-pulse{0%,100%{r:6px;opacity:.4}50%{r:14px;opacity:.1}}
+@keyframes needle-move{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}}
+@keyframes current-flow{0%,100%{stroke-dashoffset:60}50%{stroke-dashoffset:0}}
+@keyframes ok-flash{0%,80%,100%{opacity:0}85%{opacity:1}}
+@keyframes inspect-scan{0%,100%{transform:translateY(0)}50%{transform:translateY(30px)}}
+@keyframes crack-show{0%,50%{opacity:0}60%,100%{opacity:1}}
+@keyframes hand-circle{0%{transform:translate(0,0)}25%{transform:translate(10px,-8px)}50%{transform:translate(20px,0)}75%{transform:translate(10px,8px)}100%{transform:translate(0,0)}}
+</style>
+</head>
+<body>
+
+<div class="page-t">🎬 Animations étapes critiques — Lot 2</div>
+<div class="page-s">6 nouvelles animations à intégrer dans le site opérateur</div>
+
+<!-- ══ 1. GABARIT RIVETAGE ══ -->
+<div class="anim-card warn" id="tuto-gabarit">
+  <div class="card-hd">
+    <span class="hd-badge bo">⚠ CRITIQUE</span>
+    <div class="hd-info">
+      <div class="hd-title">Utilisation du gabarit de rivetage</div>
+      <div class="hd-sub">SILVA / TAXUS — Fixation grenouillère & crochet</div>
+    </div>
+    <span class="hd-ref">WI-ASM-01/03</span>
+  </div>
+  <div class="anim-bg">
+    <svg width="300" height="160" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="160" fill="#111" rx="10"/>
+      <!-- Profilé -->
+      <rect x="20" y="80" width="260" height="14" rx="3" fill="#2A2A2A" stroke="#444" stroke-width="1.5"/>
+      <!-- SANS gabarit (gauche) -->
+      <text x="75" y="16" text-anchor="middle" font-family="Inter" font-size="9" fill="#DC2626" font-weight="700">✗ SANS GABARIT</text>
+      <circle cx="55" cy="87" r="5" fill="#DC2626" opacity=".9"/>
+      <circle cx="75" cy="83" r="5" fill="#DC2626" opacity=".9"/>
+      <circle cx="95" cy="90" r="5" fill="#DC2626" opacity=".9"/>
+      <text x="75" y="110" text-anchor="middle" font-family="Inter" font-size="9" fill="#DC2626">Rivets mal alignés</text>
+      <text x="75" y="123" text-anchor="middle" font-family="Inter" font-size="9" fill="#DC2626">= pièce rebutée</text>
+      <text x="75" y="145" text-anchor="middle" font-family="Inter" font-size="20" style="animation:blink .8s infinite">⛔</text>
+
+      <!-- Séparateur -->
+      <line x1="150" y1="14" x2="150" y2="155" stroke="#333" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- AVEC gabarit (droite) -->
+      <text x="225" y="16" text-anchor="middle" font-family="Inter" font-size="9" fill="#5A9E1B" font-weight="700">✓ AVEC GABARIT</text>
+      <!-- Gabarit qui descend -->
+      <g style="animation:gabtest 2.5s ease-in-out infinite">
+        <rect x="170" y="55" width="110" height="20" rx="4" fill="#D97706" opacity=".9"/>
+        <text x="225" y="69" text-anchor="middle" font-family="Inter" font-size="9" fill="#fff" font-weight="700">GABARIT</text>
+        <!-- Trous gabarit -->
+        <circle cx="188" cy="65" r="4" fill="#111"/>
+        <circle cx="210" cy="65" r="4" fill="#111"/>
+        <circle cx="232" cy="65" r="4" fill="#111"/>
+      </g>
+      <!-- Rivets bien placés -->
+      <g style="animation:rivet-appear 2.5s ease-in-out infinite">
+        <circle cx="188" cy="87" r="5" fill="#8FD44F"/>
+        <circle cx="210" cy="87" r="5" fill="#8FD44F"/>
+        <circle cx="232" cy="87" r="5" fill="#8FD44F"/>
+      </g>
+      <text x="225" y="110" text-anchor="middle" font-family="Inter" font-size="9" fill="#5A9E1B">Rivets parfaitement</text>
+      <text x="225" y="123" text-anchor="middle" font-family="Inter" font-size="9" fill="#5A9E1B">espacés & alignés</text>
+      <text x="225" y="145" text-anchor="middle" font-family="Inter" font-size="20" style="animation:pulse 2s infinite">✅</text>
+    </svg>
+  </div>
+  <div class="card-body">
+    <div class="rule">La règle absolue</div>
+    <div class="desc">Le gabarit garantit l'espacement exact et l'alignement des rivets. Sans lui, la grenouillère ou le crochet sera mal positionné et la pièce sera rebutée.</div>
+    <div class="dos">
+      <div class="do dok">✅ Toujours utiliser le gabarit avant de riveter</div>
+      <div class="do don">⛔ Jamais riveter à l'œil — même expérimenté</div>
+      <div class="do dok">✅ Vérifier alignement avant de poser le rivet</div>
+      <div class="do don">⛔ Un mauvais rivet = démontage obligatoire</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 2. SERVANTE À ROULEAUX ══ -->
+<div class="anim-card danger" id="tuto-servante">
+  <div class="card-hd">
+    <span class="hd-badge br">🔴 DANGER</span>
+    <div class="hd-info">
+      <div class="hd-title">Servante à rouleaux — Profilé 3 m</div>
+      <div class="hd-sub">Assemblage SILVA / TAXUS — Pose du profilé</div>
+    </div>
+    <span class="hd-ref">WI-ASM-01/03</span>
+  </div>
+  <div class="anim-bg">
+    <svg width="300" height="160" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="160" fill="#111" rx="10"/>
+      <!-- SOL -->
+      <line x1="15" y1="148" x2="285" y2="148" stroke="#333" stroke-width="2"/>
+
+      <!-- SANS servante (gauche) — profilé qui penche -->
+      <text x="70" y="14" text-anchor="middle" font-family="Inter" font-size="9" fill="#DC2626" font-weight="700">✗ SANS SERVANTE</text>
+      <!-- Table simple -->
+      <rect x="20" y="100" width="60" height="8" rx="2" fill="#2A2A2A" stroke="#555" stroke-width="1"/>
+      <line x1="28" y1="108" x2="28" y2="148" stroke="#444" stroke-width="2"/>
+      <line x1="72" y1="108" x2="72" y2="148" stroke="#444" stroke-width="2"/>
+      <!-- Profilé qui penche -->
+      <rect x="25" y="88" width="130" height="10" rx="3" fill="#8B6914" opacity=".9" style="transform-origin:25px 93px;transform:rotate(8deg)"/>
+      <!-- Flèche chute -->
+      <text x="100" y="130" text-anchor="middle" font-family="Inter" font-size="20" fill="#DC2626" style="animation:blink .7s infinite">↘️</text>
+      <text x="70" y="152" text-anchor="middle" font-family="Inter" font-size="8" fill="#DC2626" font-weight="700">Chute / TMS dos</text>
+
+      <!-- Séparateur -->
+      <line x1="155" y1="12" x2="155" y2="155" stroke="#333" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- AVEC servante (droite) -->
+      <text x="225" y="14" text-anchor="middle" font-family="Inter" font-size="9" fill="#5A9E1B" font-weight="700">✓ AVEC SERVANTE</text>
+      <!-- Table -->
+      <rect x="170" y="95" width="50" height="8" rx="2" fill="#2A2A2A" stroke="#555" stroke-width="1"/>
+      <line x1="178" y1="103" x2="178" y2="148" stroke="#444" stroke-width="2"/>
+      <line x1="212" y1="103" x2="212" y2="148" stroke="#444" stroke-width="2"/>
+      <!-- Servante à rouleaux -->
+      <rect x="238" y="95" width="44" height="12" rx="3" fill="#1A3A5A" stroke="#4DA6E8" stroke-width="1.5"/>
+      <!-- Rouleaux animés -->
+      <g style="animation:roller-spin 1s linear infinite;transform-origin:249px 101px">
+        <circle cx="249" cy="101" r="5" fill="none" stroke="#4DA6E8" stroke-width="1.5"/>
+        <line x1="249" y1="96" x2="249" y2="106" stroke="#4DA6E8" stroke-width="1"/>
+      </g>
+      <g style="animation:roller-spin 1s linear infinite;transform-origin:260px 101px">
+        <circle cx="260" cy="101" r="5" fill="none" stroke="#4DA6E8" stroke-width="1.5"/>
+        <line x1="260" y1="96" x2="260" y2="106" stroke="#4DA6E8" stroke-width="1"/>
+      </g>
+      <g style="animation:roller-spin 1s linear infinite;transform-origin:271px 101px">
+        <circle cx="271" cy="101" r="5" fill="none" stroke="#4DA6E8" stroke-width="1.5"/>
+        <line x1="271" y1="96" x2="271" y2="106" stroke="#4DA6E8" stroke-width="1"/>
+      </g>
+      <!-- Profilé horizontal stable -->
+      <rect x="168" y="86" width="116" height="9" rx="3" fill="#8FD44F" opacity=".85" style="animation:profile-slide 3s ease-in-out infinite"/>
+      <text x="225" y="152" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B" font-weight="700">Profilé stable · Sans effort</text>
+    </svg>
+  </div>
+  <div class="card-body">
+    <div class="rule">La règle absolue</div>
+    <div class="desc">Un profilé de 3 m pèse plusieurs kilos et dépasse largement le poste de travail. Sans servante, il risque de tomber et de causer des blessures graves ou des TMS au dos.</div>
+    <div class="dos">
+      <div class="do dok">✅ Servante obligatoire pour profilés > 1,5 m</div>
+      <div class="do don">⛔ Jamais tenir un profilé 3 m à la main</div>
+      <div class="do dok">✅ Régler la hauteur à niveau du plan de travail</div>
+      <div class="do don">⛔ Poser en porte-à-faux = risque de chute</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 3. COUPE TEST ══ -->
+<div class="anim-card warn" id="tuto-coupe-test">
+  <div class="card-hd">
+    <span class="hd-badge bo">⚠ CRITIQUE</span>
+    <div class="hd-info">
+      <div class="hd-title">Coupe test avant production série</div>
+      <div class="hd-sub">Coupe fils & Coupe profilés — Machine</div>
+    </div>
+    <span class="hd-ref">WI-04 / WI-05</span>
+  </div>
+  <div class="anim-bg">
+    <svg width="300" height="160" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="160" fill="#111" rx="10"/>
+
+      <!-- Timeline -->
+      <line x1="30" y1="80" x2="270" y2="80" stroke="#333" stroke-width="2"/>
+      <!-- Étape 1 : Config -->
+      <circle cx="60" cy="80" r="10" fill="#1A3A6A" stroke="#4DA6E8" stroke-width="1.5"/>
+      <text x="60" y="84" text-anchor="middle" font-family="Inter" font-size="9" fill="#4DA6E8" font-weight="700">1</text>
+      <text x="60" y="100" text-anchor="middle" font-family="Inter" font-size="8" fill="#4DA6E8">Configurer</text>
+      <text x="60" y="110" text-anchor="middle" font-family="Inter" font-size="8" fill="#4DA6E8">machine</text>
+
+      <!-- Étape 2 : 1 coupe test -->
+      <circle cx="130" cy="80" r="14" fill="#2A3A0A" stroke="#D97706" stroke-width="2" style="animation:blink 1.5s ease-in-out infinite"/>
+      <text x="130" y="84" text-anchor="middle" font-family="Inter" font-size="9" fill="#D97706" font-weight="800">TEST</text>
+      <text x="130" y="100" text-anchor="middle" font-family="Inter" font-size="8" fill="#D97706" font-weight="700">1 coupe</text>
+      <text x="130" y="110" text-anchor="middle" font-family="Inter" font-size="8" fill="#D97706" font-weight="700">= MESURER</text>
+
+      <!-- Vérification -->
+      <rect x="105" y="120" width="50" height="22" rx="5" fill="#1A1A0A" stroke="#D97706" stroke-width="1"/>
+      <text x="130" y="135" text-anchor="middle" font-family="Inter" font-size="8" fill="#D97706">📏 Longueur OK ?</text>
+      <!-- Flèche vérif -->
+      <line x1="130" y1="94" x2="130" y2="120" stroke="#D97706" stroke-width="1" stroke-dasharray="3,2"/>
+
+      <!-- Étape 3a : OK → série -->
+      <circle cx="220" cy="60" r="10" fill="#0A2A0A" stroke="#5A9E1B" stroke-width="1.5"/>
+      <text x="220" y="64" text-anchor="middle" font-family="Inter" font-size="10" fill="#5A9E1B">✓</text>
+      <text x="220" y="76" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B">OK →</text>
+      <text x="220" y="86" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B">SÉRIE</text>
+
+      <!-- Étape 3b : KO → réglage -->
+      <circle cx="220" cy="110" r="10" fill="#2A0A0A" stroke="#DC2626" stroke-width="1.5"/>
+      <text x="220" y="114" text-anchor="middle" font-family="Inter" font-size="10" fill="#DC2626">✗</text>
+      <text x="220" y="126" text-anchor="middle" font-family="Inter" font-size="8" fill="#DC2626">KO →</text>
+      <text x="220" y="136" text-anchor="middle" font-family="Inter" font-size="8" fill="#DC2626">RÉGLAGE</text>
+
+      <!-- Flèches décision -->
+      <line x1="155" y1="131" x2="208" y2="66" stroke="#5A9E1B" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="155" y1="131" x2="208" y2="116" stroke="#DC2626" stroke-width="1" stroke-dasharray="3,2"/>
+
+      <!-- Label top -->
+      <text x="150" y="22" text-anchor="middle" font-family="Inter" font-size="10" fill="#D97706" font-weight="700">⚠ JAMAIS lancer série sans coupe test !</text>
+      <text x="150" y="36" text-anchor="middle" font-family="Inter" font-size="9" fill="#555">Une seule pièce vérifiée = 100 pièces sauvées</text>
+    </svg>
+  </div>
+  <div class="card-body">
+    <div class="rule">La règle absolue</div>
+    <div class="desc">Avant toute production en série, une coupe test est obligatoire. Elle permet de détecter un mauvais réglage avant de produire 100 pièces défectueuses.</div>
+    <div class="dos">
+      <div class="do dok">✅ 1 coupe test → mesurer → valider → série</div>
+      <div class="do don">⛔ Jamais lancer série sans test préalable</div>
+      <div class="do dok">✅ Si KO → régler et refaire un test</div>
+      <div class="do don">⛔ Pièces non conformes = tout rebuté</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 4. VÉRIFICATION CONTINUITÉ ÉLECTRIQUE ══ -->
+<div class="anim-card warn" id="tuto-continuite">
+  <div class="card-hd">
+    <span class="hd-badge bo">⚠ CRITIQUE</span>
+    <div class="hd-info">
+      <div class="hd-title">Vérification de continuité électrique</div>
+      <div class="hd-sub">OYAT / TAXUS — Avant fermeture du boîtier</div>
+    </div>
+    <span class="hd-ref">WI-ASM-02/03</span>
+  </div>
+  <div class="anim-bg">
+    <svg width="300" height="160" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="160" fill="#111" rx="10"/>
+
+      <!-- Multimètre -->
+      <rect x="95" y="20" width="60" height="80" rx="8" fill="#1A1A2A" stroke="#4DA6E8" stroke-width="1.5"/>
+      <rect x="100" y="25" width="50" height="35" rx="4" fill="#0A0A14" stroke="#333" stroke-width="1"/>
+      <!-- Écran affichage -->
+      <text x="125" y="47" text-anchor="middle" font-family="Inter" font-size="14" fill="#00FF88" font-weight="900" style="animation:blink 2s ease-in-out infinite">0.0Ω</text>
+      <!-- Bouton -->
+      <circle cx="125" cy="74" r="8" fill="#2A2A3A" stroke="#4DA6E8" stroke-width="1"/>
+      <text x="125" y="78" text-anchor="middle" font-family="Inter" font-size="8" fill="#4DA6E8">⚙</text>
+      <!-- Prises -->
+      <circle cx="110" cy="90" r="4" fill="#333" stroke="#DC2626" stroke-width="1.5"/>
+      <circle cx="140" cy="90" r="4" fill="#333" stroke="#111" stroke-width="1.5"/>
+
+      <!-- Fils multimètre -->
+      <!-- Fil rouge → PCB gauche -->
+      <path d="M 110 94 Q 60 115 35 105" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-dasharray="50" style="animation:current-flow 2s ease-in-out infinite"/>
+      <!-- Fil noir → PCB droit -->
+      <path d="M 140 94 Q 190 115 265 105" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-dasharray="50" style="animation:current-flow 2s ease-in-out 0.5s infinite"/>
+
+      <!-- Circuit à tester -->
+      <rect x="20" y="95" width="30" height="20" rx="4" fill="#0A2A0A" stroke="#5A9E1B" stroke-width="1.5"/>
+      <text x="35" y="109" text-anchor="middle" font-family="Inter" font-size="8" fill="#8FD44F" font-weight="700">PCB</text>
+      <line x1="50" y1="105" x2="80" y2="105" stroke="#4DA6E8" stroke-width="1.5" stroke-dasharray="40" style="animation:current-flow 1.5s ease-in-out infinite"/>
+      <rect x="80" y="95" width="30" height="20" rx="4" fill="#0A2A0A" stroke="#5A9E1B" stroke-width="1.5"/>
+      <text x="95" y="109" text-anchor="middle" font-family="Inter" font-size="8" fill="#8FD44F" font-weight="700">PCB</text>
+      <line x1="110" y1="105" x2="170" y2="105" stroke="#4DA6E8" stroke-width="1.5" stroke-dasharray="40" style="animation:current-flow 1.5s ease-in-out 0.3s infinite"/>
+      <rect x="170" y="95" width="30" height="20" rx="4" fill="#0A2A0A" stroke="#5A9E1B" stroke-width="1.5"/>
+      <text x="185" y="109" text-anchor="middle" font-family="Inter" font-size="8" fill="#8FD44F" font-weight="700">PCB</text>
+      <line x1="200" y1="105" x2="250" y2="105" stroke="#4DA6E8" stroke-width="1.5" stroke-dasharray="40" style="animation:current-flow 1.5s ease-in-out 0.6s infinite"/>
+      <rect x="250" y="95" width="30" height="20" rx="4" fill="#0A2A0A" stroke="#5A9E1B" stroke-width="1.5"/>
+      <text x="265" y="109" text-anchor="middle" font-family="Inter" font-size="8" fill="#8FD44F" font-weight="700">PCB</text>
+
+      <!-- Résultat OK -->
+      <text x="125" y="145" text-anchor="middle" font-family="Inter" font-size="10" fill="#00FF88" font-weight="700" style="animation:pulse 2s infinite">Continuité OK → Fermer le boîtier ✓</text>
+
+      <!-- Label -->
+      <text x="125" y="15" text-anchor="middle" font-family="Inter" font-size="9" fill="#4DA6E8" font-weight="700">MULTIMÈTRE — Avant toute fermeture</text>
+    </svg>
+  </div>
+  <div class="card-body">
+    <div class="rule">La règle absolue</div>
+    <div class="desc">Avant de fermer le boîtier, la continuité électrique de tous les circuits doit être vérifiée au multimètre. Fermer sans vérifier = risque de casse lors de la mise sous tension.</div>
+    <div class="dos">
+      <div class="do dok">✅ Mesurer continuité sur chaque connexion</div>
+      <div class="do don">⛔ Jamais fermer sans avoir testé</div>
+      <div class="do dok">✅ 0 Ω = circuit continu → OK</div>
+      <div class="do don">⛔ OL / ∞ = rupture → reprendre câblage</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 5. INSPECTION VISUELLE PALETTE ══ -->
+<div class="anim-card danger" id="tuto-inspection">
+  <div class="card-hd">
+    <span class="hd-badge br">🔴 DANGER</span>
+    <div class="hd-info">
+      <div class="hd-title">Inspection visuelle avant déchargement</div>
+      <div class="hd-sub">Déchargement & Réception — Avant de toucher la palette</div>
+    </div>
+    <span class="hd-ref">WI-01</span>
+  </div>
+  <div class="anim-bg">
+    <svg width="300" height="160" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="160" fill="#111" rx="10"/>
+
+      <!-- Palette -->
+      <rect x="60" y="60" width="100" height="60" rx="4" fill="#2A2A1A" stroke="#555" stroke-width="1.5"/>
+      <rect x="60" y="60" width="100" height="10" rx="2" fill="#3A3A2A"/>
+      <rect x="60" y="80" width="100" height="10" rx="2" fill="#3A3A2A"/>
+      <rect x="60" y="100" width="100" height="10" rx="2" fill="#3A3A2A"/>
+      <text x="110" y="75" text-anchor="middle" font-family="Inter" font-size="8" fill="#666">📦 PALETTE</text>
+
+      <!-- Scan laser animé -->
+      <line x1="60" y1="60" x2="160" y2="60" stroke="#4DA6E8" stroke-width="1.5" opacity=".7" style="animation:inspect-scan 3s ease-in-out infinite"/>
+
+      <!-- Défauts détectés -->
+      <!-- Film déchiré -->
+      <g style="animation:crack-show 3s ease-in-out infinite">
+        <path d="M 80 65 L 88 75 L 80 85" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>
+        <text x="68" y="90" font-family="Inter" font-size="8" fill="#DC2626" font-weight="700">Film !</text>
+      </g>
+      <!-- Humidité -->
+      <g style="animation:crack-show 3s ease-in-out 0.5s infinite">
+        <text x="120" y="78" font-family="Inter" font-size="12">💧</text>
+        <text x="118" y="90" font-family="Inter" font-size="8" fill="#4DA6E8" font-weight="700">Humide</text>
+      </g>
+      <!-- Dommage carton -->
+      <g style="animation:crack-show 3s ease-in-out 1s infinite">
+        <path d="M 140 65 L 155 72 L 148 82" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+        <text x="140" y="90" font-family="Inter" font-size="8" fill="#D97706" font-weight="700">Choc !</text>
+      </g>
+
+      <!-- Appareil photo -->
+      <rect x="190" y="70" width="50" height="38" rx="6" fill="#2A2A2A" stroke="#888" stroke-width="1.5"/>
+      <circle cx="215" cy="89" r="12" fill="#1A1A1A" stroke="#666" stroke-width="1.5"/>
+      <circle cx="215" cy="89" r="7" fill="#0A0A0A" stroke="#4DA6E8" stroke-width="1"/>
+      <circle cx="215" cy="89" r="3" fill="#333"/>
+      <rect x="230" y="72" width="6" height="6" rx="2" fill="#D97706"/>
+      <text x="215" y="120" text-anchor="middle" font-family="Inter" font-size="8" fill="#888">📸 Photographier</text>
+      <text x="215" y="130" text-anchor="middle" font-family="Inter" font-size="8" fill="#888">avant de toucher</text>
+
+      <!-- Checklist -->
+      <text x="150" y="150" text-anchor="middle" font-family="Inter" font-size="9" fill="#D97706" font-weight="700">Film · Humidité · Chocs · Références</text>
+    </svg>
+  </div>
+  <div class="card-body">
+    <div class="rule">La règle absolue</div>
+    <div class="desc">Avant de toucher ou de déplacer une palette, inspecter visuellement film, humidité, chocs et références. Tout défaut doit être photographié AVANT tout mouvement pour valider la réclamation.</div>
+    <div class="dos">
+      <div class="do dok">✅ Inspecter avant de toucher la marchandise</div>
+      <div class="do don">⛔ Jamais déplacer avant d'avoir inspecté</div>
+      <div class="do dok">✅ Photographier chaque défaut trouvé</div>
+      <div class="do don">⛔ Pas de photo = pas de réclamation possible</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 6. CHECK MACHINE AVANT DÉMARRAGE ══ -->
+<div class="anim-card info" id="tuto-check-machine">
+  <div class="card-hd">
+    <span class="hd-badge bb">⚙ CHECK</span>
+    <div class="hd-info">
+      <div class="hd-title">Check machine avant démarrage</div>
+      <div class="hd-sub">Coupe profilés — Vérification obligatoire</div>
+    </div>
+    <span class="hd-ref">WI-05</span>
+  </div>
+  <div class="anim-bg">
+    <svg width="300" height="160" viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg">
+      <rect width="300" height="160" fill="#111" rx="10"/>
+
+      <!-- Machine centrale -->
+      <rect x="110" y="50" width="80" height="70" rx="6" fill="#1A1A2A" stroke="#4DA6E8" stroke-width="1.5"/>
+      <!-- Lame scie -->
+      <g style="transform-origin:150px 85px;animation:spin-saw 2s linear infinite">
+        <circle cx="150" cy="85" r="18" fill="none" stroke="#888" stroke-width="1.5"/>
+        <line x1="150" y1="67" x2="150" y2="103" stroke="#888" stroke-width="1.5"/>
+        <line x1="132" y1="85" x2="168" y2="85" stroke="#888" stroke-width="1.5"/>
+        <line x1="137" y1="72" x2="163" y2="98" stroke="#888" stroke-width="1"/>
+        <line x1="163" y1="72" x2="137" y2="98" stroke="#888" stroke-width="1"/>
+      </g>
+      <!-- Bouton urgence -->
+      <circle cx="178" cy="55" r="8" fill="#DC2626"/>
+      <text x="178" y="59" text-anchor="middle" font-family="Inter" font-size="7" fill="#fff" font-weight="900">⛔</text>
+
+      <!-- Points de vérification avec checkmarks -->
+      <!-- Lames -->
+      <g style="animation:check-pop .5s ease-out 0.2s both">
+        <circle cx="40" cy="55" r="12" fill="#0A2A0A" stroke="#5A9E1B" stroke-width="1.5"/>
+        <text x="40" y="59" text-anchor="middle" font-family="Inter" font-size="11" fill="#8FD44F">✓</text>
+      </g>
+      <text x="40" y="75" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B">Lames</text>
+      <line x1="52" y1="55" x2="110" y2="68" stroke="#5A9E1B" stroke-width="1" stroke-dasharray="3,2" opacity=".5"/>
+
+      <!-- Protections -->
+      <g style="animation:check-pop .5s ease-out 0.5s both">
+        <circle cx="260" cy="55" r="12" fill="#0A2A0A" stroke="#5A9E1B" stroke-width="1.5"/>
+        <text x="260" y="59" text-anchor="middle" font-family="Inter" font-size="11" fill="#8FD44F">✓</text>
+      </g>
+      <text x="260" y="75" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B">Protections</text>
+      <line x1="248" y1="55" x2="190" y2="68" stroke="#5A9E1B" stroke-width="1" stroke-dasharray="3,2" opacity=".5"/>
+
+      <!-- Arrêt urgence -->
+      <g style="animation:check-pop .5s ease-out 0.8s both">
+        <circle cx="40" cy="115" r="12" fill="#0A2A0A" stroke="#5A9E1B" stroke-width="1.5"/>
+        <text x="40" y="119" text-anchor="middle" font-family="Inter" font-size="11" fill="#8FD44F">✓</text>
+      </g>
+      <text x="40" y="135" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B">Arrêt urg.</text>
+      <line x1="52" y1="115" x2="110" y2="105" stroke="#5A9E1B" stroke-width="1" stroke-dasharray="3,2" opacity=".5"/>
+
+      <!-- Air comprimé -->
+      <g style="animation:check-pop .5s ease-out 1.1s both">
+        <circle cx="260" cy="115" r="12" fill="#0A2A0A" stroke="#5A9E1B" stroke-width="1.5"/>
+        <text x="260" y="119" text-anchor="middle" font-family="Inter" font-size="11" fill="#8FD44F">✓</text>
+      </g>
+      <text x="260" y="135" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B">Air / Élec.</text>
+      <line x1="248" y1="115" x2="190" y2="105" stroke="#5A9E1B" stroke-width="1" stroke-dasharray="3,2" opacity=".5"/>
+
+      <!-- Résultat final -->
+      <text x="150" y="148" text-anchor="middle" font-family="Inter" font-size="10" fill="#8FD44F" font-weight="700" style="animation:pulse 2s infinite">4/4 checks OK → Démarrage autorisé</text>
+    </svg>
+  </div>
+  <div class="card-body">
+    <div class="rule">La règle absolue</div>
+    <div class="desc">Avant tout démarrage de la machine à couper les profilés, 4 points doivent être vérifiés sans exception. Une protection manquante = danger immédiat.</div>
+    <div class="dos">
+      <div class="do dok">✅ Lames en bon état et bien fixées</div>
+      <div class="do don">⛔ Jamais démarrer avec protections retirées</div>
+      <div class="do dok">✅ Arrêt urgence accessible et testé</div>
+      <div class="do don">⛔ Anomalie = ne pas démarrer, appeler maintenance</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showOnlyRequestedTuto(){
+  const id=window.location.hash.replace('#','');
+  if(!id)return;
+  document.querySelectorAll('.anim-card').forEach(card=>{
+    card.style.display=card.id===id?'block':'none';
+  });
+  const title=document.querySelector('.page-t');
+  const sub=document.querySelector('.page-s');
+  if(title)title.style.display='none';
+  if(sub)sub.style.display='none';
+  const selected=document.getElementById(id);
+  if(selected)selected.scrollIntoView({block:'start'});
+}
+showOnlyRequestedTuto();
+window.addEventListener('hashchange',showOnlyRequestedTuto);
+</script>
+</body>
+</html>

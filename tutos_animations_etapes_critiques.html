@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#5A9E1B;--gl:#EAF3DE;--gd:#3A6E0A;--r:#DC2626;--rl:#FEE2E2;--o:#D97706;--ol:#FEF3C7;--bg:#EFEFEA;--card:#fff;--bd:#E0E0D8;--tx:#111;--tx2:#444;--tx3:#888}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);padding:16px}
+
+.page-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--tx3);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.page-title::after{content:'';flex:1;height:1px;background:var(--bd)}
+
+.tuto-card{background:var(--card);border-radius:20px;border:2px solid var(--bd);margin-bottom:16px;overflow:hidden}
+.tuto-card.danger{border-color:#FCA5A5;border-left:5px solid var(--r)}
+.tuto-card.warning{border-color:#FCD34D;border-left:5px solid var(--o)}
+
+.tuto-header{padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bd)}
+.tuto-badge{font-size:10px;font-weight:800;padding:4px 10px;border-radius:20px;letter-spacing:.5px}
+.badge-r{background:var(--rl);color:var(--r)}
+.badge-o{background:var(--ol);color:var(--o)}
+.tuto-title{font-size:15px;font-weight:800;color:var(--tx)}
+.tuto-sub{font-size:11px;color:var(--tx3);margin-top:1px}
+.tuto-ref{font-size:10px;font-weight:600;color:var(--tx3);margin-left:auto;background:var(--bg);padding:3px 8px;border-radius:20px}
+
+.anim-zone{background:#1A1A1A;display:flex;align-items:center;justify-content:center;padding:20px;min-height:180px}
+
+.tuto-text{padding:14px 16px}
+.tuto-rule{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.tuto-desc{font-size:12px;color:var(--tx2);line-height:1.65}
+.tuto-dos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.do{background:var(--gl);border:1.5px solid #C0DD97;border-radius:12px;padding:10px;font-size:12px;color:var(--gd);font-weight:600;display:flex;align-items:center;gap:6px}
+.dont{background:var(--rl);border:1.5px solid #FCA5A5;border-radius:12px;padding:10px;font-size:12px;color:var(--r);font-weight:600;display:flex;align-items:center;gap:6px}
+
+/* ── ANIMATION 1 : Polarité ── */
+@keyframes wire-plus{0%,100%{stroke-dashoffset:40}50%{stroke-dashoffset:0}}
+@keyframes wire-minus{0%,100%{stroke-dashoffset:40}50%{stroke-dashoffset:0}}
+@keyframes spark{0%,80%,100%{opacity:0;transform:scale(.5)}85%{opacity:1;transform:scale(1.2)}90%{opacity:.7;transform:scale(1)}}
+@keyframes pulse-ok{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes pulse-ko{0%,100%{r:8px;opacity:.4}50%{r:14px;opacity:.15}}
+@keyframes label-blink{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── ANIMATION 2 : Fourches ── */
+@keyframes fork-up{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px)}60%{transform:translateY(-18px)}}
+@keyframes fork-check{0%,35%{opacity:0}40%,60%{opacity:1}65%,100%{opacity:0}}
+@keyframes fork-move{0%,60%{transform:translateY(-18px)}80%,100%{transform:translateY(-6px)}}
+@keyframes arrow-bounce{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+
+/* ── ANIMATION 3 : PCB centre → extrémités ── */
+@keyframes pcb-center{0%,100%{opacity:.3;transform:scale(.95)}50%{opacity:1;transform:scale(1)}}
+@keyframes pcb-spread-l{0%,30%{transform:translateX(0);opacity:0}60%,100%{transform:translateX(-28px);opacity:1}}
+@keyframes pcb-spread-r{0%,30%{transform:translateX(0);opacity:0}60%,100%{transform:translateX(28px);opacity:1}}
+@keyframes arrow-l{0%,20%{opacity:0;transform:translateX(0)}50%{opacity:1}70%,100%{opacity:0;transform:translateX(-20px)}}
+@keyframes arrow-r{0%,20%{opacity:0;transform:translateX(0)}50%{opacity:1}70%,100%{opacity:0;transform:translateX(20px)}}
+
+/* ── ANIMATION 4 : Position porte conteneur ── */
+@keyframes person-ko{0%,100%{transform:translateX(0)}50%{transform:translateX(-2px)}}
+@keyframes cross-flash{0%,100%{opacity:0;transform:scale(.5)}40%{opacity:1;transform:scale(1.1)}60%{opacity:1;transform:scale(1)}}
+@keyframes person-ok-move{0%{transform:translateX(60px)}40%{transform:translateX(20px)}70%,100%{transform:translateX(20px)}}
+@keyframes door-open{0%,30%{transform:rotate(0deg)}60%,100%{transform:rotate(-60deg)}}
+@keyframes check-appear{0%,60%{opacity:0}80%,100%{opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="page-title">🎬 Animations étapes critiques · Halesia</div>
+
+<!-- ══ TUTO 1 : POLARITÉ ══ -->
+<div class="tuto-card danger" id="tuto-polarite">
+  <div class="tuto-header">
+    <span class="tuto-badge badge-r">🔴 DANGER</span>
+    <div>
+      <div class="tuto-title">Polarité du câblage</div>
+      <div class="tuto-sub">SILVA / OYAT / TAXUS — Étape câblage driver</div>
+    </div>
+    <span class="tuto-ref">WI-ASM-01/02/03</span>
+  </div>
+
+  <div class="anim-zone">
+    <svg width="320" height="150" viewBox="0 0 320 150">
+      <!-- Background -->
+      <rect width="320" height="150" fill="#1A1A1A" rx="12"/>
+
+      <!-- CÔTÉ CORRECT -->
+      <text x="80" y="18" text-anchor="middle" font-family="Inter" font-size="9" fill="#5A9E1B" font-weight="700" letter-spacing="1">✓ CORRECT</text>
+
+      <!-- Driver box correct -->
+      <rect x="55" y="25" width="50" height="30" rx="6" fill="#2A2A2A" stroke="#5A9E1B" stroke-width="1.5"/>
+      <text x="80" y="44" text-anchor="middle" font-family="Inter" font-size="9" fill="#8FD44F" font-weight="700">DRIVER</text>
+
+      <!-- Fil blanc + -->
+      <line x1="80" y1="55" x2="80" y2="90" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="40" style="animation:wire-plus 1.5s ease-in-out infinite"/>
+      <circle cx="80" cy="93" r="7" fill="#fff" opacity=".9"/>
+      <text x="80" y="97" text-anchor="middle" font-family="Inter" font-size="8" fill="#111" font-weight="900">+</text>
+      <text x="100" y="97" font-family="Inter" font-size="10" fill="#fff" font-weight="700">BLANC</text>
+
+      <!-- Fil noir - -->
+      <line x1="80" y1="55" x2="80" y2="115" stroke="#888" stroke-width="3" stroke-linecap="round" stroke-dasharray="40" stroke-dashoffset="20" style="animation:wire-minus 1.5s ease-in-out 0.5s infinite"/>
+      <circle cx="80" cy="118" r="7" fill="#555"/>
+      <text x="80" y="122" text-anchor="middle" font-family="Inter" font-size="8" fill="#fff" font-weight="900">−</text>
+      <text x="100" y="122" font-family="Inter" font-size="10" fill="#aaa" font-weight="700">NOIR</text>
+
+      <!-- Check -->
+      <circle cx="80" cy="140" r="0" fill="#5A9E1B" style="animation:pulse-ko 2s ease-in-out infinite"/>
+      <text x="80" y="143" text-anchor="middle" font-family="Inter" font-size="16" style="animation:pulse-ok 2s ease-in-out infinite">✅</text>
+
+      <!-- Séparateur -->
+      <line x1="160" y1="20" x2="160" y2="140" stroke="#333" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- CÔTÉ INCORRECT -->
+      <text x="240" y="18" text-anchor="middle" font-family="Inter" font-size="9" fill="#DC2626" font-weight="700" letter-spacing="1">✗ INTERDIT</text>
+
+      <!-- Driver incorrect -->
+      <rect x="215" y="25" width="50" height="30" rx="6" fill="#2A2A2A" stroke="#DC2626" stroke-width="1.5"/>
+      <text x="240" y="44" text-anchor="middle" font-family="Inter" font-size="9" fill="#DC2626" font-weight="700">DRIVER</text>
+
+      <!-- Fils inversés -->
+      <line x1="240" y1="55" x2="240" y2="90" stroke="#888" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="240" cy="93" r="7" fill="#555"/>
+      <text x="240" y="97" text-anchor="middle" font-family="Inter" font-size="8" fill="#fff" font-weight="900">+</text>
+      <text x="258" y="97" font-family="Inter" font-size="9" fill="#888" font-weight="700">NOIR !</text>
+
+      <line x1="240" y1="55" x2="240" y2="115" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="240" cy="118" r="7" fill="#fff"/>
+      <text x="240" y="122" text-anchor="middle" font-family="Inter" font-size="8" fill="#111" font-weight="900">−</text>
+      <text x="258" y="122" font-family="Inter" font-size="9" fill="#fff" font-weight="700">BLANC !</text>
+
+      <!-- Flash danger -->
+      <text x="240" y="143" text-anchor="middle" font-family="Inter" font-size="16" style="animation:label-blink 0.8s ease-in-out infinite">⛔</text>
+    </svg>
+  </div>
+
+  <div class="tuto-text">
+    <div class="tuto-rule">La règle absolue</div>
+    <div class="tuto-desc">Les câbles d'alimentation du driver doivent toujours être connectés dans le bon sens. Une inversion détruit le circuit immédiatement et crée un risque électrique.</div>
+    <div class="tuto-dos">
+      <div class="do">✅ Blanc → borne (+)</div>
+      <div class="dont">⛔ Blanc → borne (−)</div>
+      <div class="do">✅ Noir → borne (−)</div>
+      <div class="dont">⛔ Noir → borne (+)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TUTO 2 : FOURCHES ══ -->
+<div class="tuto-card danger" id="tuto-fourches">
+  <div class="tuto-header">
+    <span class="tuto-badge badge-r">🔴 DANGER</span>
+    <div>
+      <div class="tuto-title">Hauteur des fourches en déplacement</div>
+      <div class="tuto-sub">Chariot élévateur — Déchargement & Manutention palettes</div>
+    </div>
+    <span class="tuto-ref">WI-01 / WI-03</span>
+  </div>
+
+  <div class="anim-zone">
+    <svg width="320" height="160" viewBox="0 0 320 160">
+      <rect width="320" height="160" fill="#1A1A1A" rx="12"/>
+
+      <!-- SOL -->
+      <line x1="20" y1="145" x2="300" y2="145" stroke="#444" stroke-width="2"/>
+
+      <!-- CHARIOT GAUCHE : correct (20 cm) -->
+      <text x="80" y="16" text-anchor="middle" font-family="Inter" font-size="9" fill="#5A9E1B" font-weight="700">✓ 20 cm du sol</text>
+
+      <!-- Corps chariot G -->
+      <rect x="55" y="70" width="40" height="55" rx="4" fill="#2A4A2A" stroke="#5A9E1B" stroke-width="1.5"/>
+      <rect x="58" y="75" width="34" height="20" rx="2" fill="#1A3A1A"/>
+      <!-- Roues -->
+      <circle cx="65" cy="130" r="7" fill="#333" stroke="#666" stroke-width="1"/>
+      <circle cx="85" cy="130" r="7" fill="#333" stroke="#666" stroke-width="1"/>
+      <!-- Mât -->
+      <rect x="91" y="50" width="6" height="85" rx="2" fill="#3A6A3A"/>
+
+      <!-- Fourches animées G — restent à 20cm -->
+      <g style="animation:fork-up 3s ease-in-out infinite">
+        <rect x="97" y="118" width="35" height="6" rx="2" fill="#8FD44F"/>
+        <rect x="97" y="126" width="35" height="6" rx="2" fill="#8FD44F"/>
+      </g>
+
+      <!-- Palette -->
+      <rect x="97" y="100" width="55" height="18" rx="2" fill="#8B6914" opacity=".8"/>
+      <rect x="97" y="103" width="55" height="4" rx="1" fill="#6B5010"/>
+      <rect x="97" y="110" width="55" height="4" rx="1" fill="#6B5010"/>
+
+      <!-- Cote hauteur -->
+      <line x1="140" y1="124" x2="140" y2="143" stroke="#5A9E1B" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="152" y="137" font-family="Inter" font-size="9" fill="#8FD44F" font-weight="700">20 cm</text>
+      <line x1="140" y1="124" x2="145" y2="124" stroke="#5A9E1B" stroke-width="1"/>
+      <line x1="140" y1="143" x2="145" y2="143" stroke="#5A9E1B" stroke-width="1"/>
+
+      <!-- Flèche déplacement G -->
+      <text x="50" y="105" font-family="Inter" font-size="16" style="animation:arrow-bounce 1s ease-in-out infinite">→</text>
+
+      <!-- Séparateur -->
+      <line x1="185" y1="15" x2="185" y2="155" stroke="#333" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="185" y="10" text-anchor="middle" font-family="Inter" font-size="8" fill="#555">VS</text>
+
+      <!-- CHARIOT DROIT : incorrect (trop haut) -->
+      <text x="255" y="16" text-anchor="middle" font-family="Inter" font-size="9" fill="#DC2626" font-weight="700">✗ TROP HAUT !</text>
+
+      <!-- Corps chariot D -->
+      <rect x="230" y="70" width="40" height="55" rx="4" fill="#4A2A2A" stroke="#DC2626" stroke-width="1.5"/>
+      <rect x="233" y="75" width="34" height="20" rx="2" fill="#3A1A1A"/>
+      <circle cx="240" cy="130" r="7" fill="#333" stroke="#666" stroke-width="1"/>
+      <circle cx="260" cy="130" r="7" fill="#333" stroke="#666" stroke-width="1"/>
+      <rect x="266" y="50" width="6" height="85" rx="2" fill="#6A3A3A"/>
+
+      <!-- Fourches hautes D -->
+      <rect x="272" y="55" width="35" height="6" rx="2" fill="#DC2626"/>
+      <rect x="272" y="63" width="35" height="6" rx="2" fill="#DC2626"/>
+      <!-- Palette en haut -->
+      <rect x="272" y="37" width="40" height="18" rx="2" fill="#8B6914" opacity=".8"/>
+
+      <!-- Danger -->
+      <text x="308" y="52" font-family="Inter" font-size="14" style="animation:label-blink 0.6s ease-in-out infinite">⚠️</text>
+
+      <!-- X -->
+      <text x="255" y="110" text-anchor="middle" font-family="Inter" font-size="28" fill="#DC2626" font-weight="900" style="animation:label-blink 1s ease-in-out infinite">✗</text>
+    </svg>
+  </div>
+
+  <div class="tuto-text">
+    <div class="tuto-rule">La règle absolue</div>
+    <div class="tuto-desc">Lors de tout déplacement avec le chariot élévateur, les fourches doivent rester à 20 cm du sol maximum. Lever haut en déplacement = risque de chute de palette et d'accident grave.</div>
+    <div class="tuto-dos">
+      <div class="do">✅ Lever à 5 cm pour vérifier l'équilibre</div>
+      <div class="dont">⛔ Jamais lever haut en déplacement</div>
+      <div class="do">✅ Déplacer fourches à 20 cm du sol</div>
+      <div class="dont">⛔ Palette instable = STOP immédiat</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TUTO 3 : PCB centre → extrémités ══ -->
+<div class="tuto-card warning" id="tuto-pcb">
+  <div class="tuto-header">
+    <span class="tuto-badge badge-o">⚠ CRITIQUE</span>
+    <div>
+      <div class="tuto-title">Installation des PCB — Centre → Extrémités</div>
+      <div class="tuto-sub">Assemblage SILVA / TAXUS — Étape installation PCB</div>
+    </div>
+    <span class="tuto-ref">WI-ASM-01/03</span>
+  </div>
+
+  <div class="anim-zone">
+    <svg width="320" height="150" viewBox="0 0 320 150">
+      <rect width="320" height="150" fill="#1A1A1A" rx="12"/>
+
+      <!-- Profilé -->
+      <rect x="20" y="68" width="280" height="18" rx="4" fill="#2A2A2A" stroke="#444" stroke-width="1.5"/>
+      <text x="160" y="60" text-anchor="middle" font-family="Inter" font-size="9" fill="#888">Profilé SILVA — 3 m</text>
+
+      <!-- PCB Central fixe -->
+      <rect x="143" y="63" width="34" height="28" rx="4" fill="#0A3A6A" stroke="#4DA6E8" stroke-width="2"/>
+      <text x="160" y="81" text-anchor="middle" font-family="Inter" font-size="8" fill="#4DA6E8" font-weight="700">PCB</text>
+      <text x="160" y="104" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B" font-weight="700">START ici</text>
+      <line x1="160" y1="99" x2="160" y2="93" stroke="#5A9E1B" stroke-width="1.5" marker-end="url(#arr)"/>
+
+      <!-- PCB gauche animé -->
+      <g style="animation:pcb-spread-l 3s ease-in-out infinite">
+        <rect x="88" y="63" width="34" height="28" rx="4" fill="#0A2A4A" stroke="#85B7EB" stroke-width="1.5"/>
+        <text x="105" y="81" text-anchor="middle" font-family="Inter" font-size="8" fill="#85B7EB" font-weight="700">PCB</text>
+      </g>
+
+      <!-- PCB droite animé -->
+      <g style="animation:pcb-spread-r 3s ease-in-out infinite">
+        <rect x="198" y="63" width="34" height="28" rx="4" fill="#0A2A4A" stroke="#85B7EB" stroke-width="1.5"/>
+        <text x="215" y="81" text-anchor="middle" font-family="Inter" font-size="8" fill="#85B7EB" font-weight="700">PCB</text>
+      </g>
+
+      <!-- PCB extrémités (fixes) -->
+      <rect x="33" y="63" width="34" height="28" rx="4" fill="#0A1A2A" stroke="#555" stroke-width="1"/>
+      <text x="50" y="81" text-anchor="middle" font-family="Inter" font-size="8" fill="#666" font-weight="700">PCB</text>
+      <rect x="253" y="63" width="34" height="28" rx="4" fill="#0A1A2A" stroke="#555" stroke-width="1"/>
+      <text x="270" y="81" text-anchor="middle" font-family="Inter" font-size="8" fill="#666" font-weight="700">PCB</text>
+
+      <!-- Flèches gauche -->
+      <text x="72" y="80" text-anchor="middle" font-family="Inter" font-size="18" fill="#D97706" style="animation:arrow-l 3s ease-in-out infinite">←</text>
+      <!-- Flèches droite -->
+      <text x="248" y="80" text-anchor="middle" font-family="Inter" font-size="18" fill="#D97706" style="animation:arrow-r 3s ease-in-out infinite">→</text>
+
+      <!-- Label ordre -->
+      <text x="160" y="125" text-anchor="middle" font-family="Inter" font-size="10" fill="#D97706" font-weight="700">Du CENTRE vers les EXTRÉMITÉS</text>
+      <text x="40" y="125" text-anchor="middle" font-family="Inter" font-size="9" fill="#555">← extr.</text>
+      <text x="280" y="125" text-anchor="middle" font-family="Inter" font-size="9" fill="#555">extr. →</text>
+
+      <!-- Connecteur orientation -->
+      <text x="160" y="142" text-anchor="middle" font-family="Inter" font-size="9" fill="#4DA6E8">Connecteurs orientés vers le HAUT ↑</text>
+    </svg>
+  </div>
+
+  <div class="tuto-text">
+    <div class="tuto-rule">La règle absolue</div>
+    <div class="tuto-desc">Les PCB se posent toujours en commençant par le centre du profilé, puis on progresse vers chaque extrémité. Les connecteurs doivent être orientés vers le haut — ne jamais les inverser.</div>
+    <div class="tuto-dos">
+      <div class="do">✅ Commencer par le PCB central</div>
+      <div class="dont">⛔ Jamais commencer par une extrémité</div>
+      <div class="do">✅ Connecteurs orientés vers le haut ↑</div>
+      <div class="dont">⛔ Connecteurs vers le bas = rebus</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TUTO 4 : POSITION PORTE ══ -->
+<div class="tuto-card danger" id="tuto-conteneur">
+  <div class="tuto-header">
+    <span class="tuto-badge badge-r">🔴 DANGER</span>
+    <div>
+      <div class="tuto-title">Position à l'ouverture du conteneur</div>
+      <div class="tuto-sub">Déchargement & Réception — Étape ouverture porte</div>
+    </div>
+    <span class="tuto-ref">WI-01</span>
+  </div>
+
+  <div class="anim-zone">
+    <svg width="320" height="150" viewBox="0 0 320 150">
+      <rect width="320" height="150" fill="#1A1A1A" rx="12"/>
+
+      <!-- ✗ GAUCHE : face à la porte -->
+      <text x="80" y="16" text-anchor="middle" font-family="Inter" font-size="9" fill="#DC2626" font-weight="700">✗ FACE A LA PORTE</text>
+
+      <!-- Conteneur G -->
+      <rect x="30" y="30" width="60" height="90" rx="4" fill="#2A2A2A" stroke="#555" stroke-width="1.5"/>
+      <rect x="30" y="30" width="60" height="8" rx="2" fill="#333"/>
+      <text x="60" y="80" text-anchor="middle" font-family="Inter" font-size="8" fill="#555">📦 CONTENEUR</text>
+
+      <!-- Porte G qui s'ouvre -->
+      <g style="transform-origin:30px 75px;animation:door-open 3s ease-in-out infinite">
+        <rect x="8" y="50" width="22" height="50" rx="2" fill="#3A3A3A" stroke="#666" stroke-width="1"/>
+        <circle cx="27" cy="75" r="2" fill="#888"/>
+      </g>
+
+      <!-- Personne face G (danger) -->
+      <circle cx="5" cy="60" r="8" fill="#DC2626" opacity=".7" style="animation:label-blink 0.8s ease-in-out infinite"/>
+      <rect x="1" y="68" width="8" height="18" rx="3" fill="#DC2626" opacity=".6"/>
+      <!-- Croix danger -->
+      <text x="5" y="100" text-anchor="middle" font-family="Inter" font-size="20" fill="#DC2626" style="animation:cross-flash 3s ease-in-out infinite">⛔</text>
+
+      <!-- Séparateur -->
+      <line x1="160" y1="20" x2="160" y2="140" stroke="#333" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- ✓ DROIT : sur le côté -->
+      <text x="245" y="16" text-anchor="middle" font-family="Inter" font-size="9" fill="#5A9E1B" font-weight="700">✓ SUR LE CÔTÉ</text>
+
+      <!-- Conteneur D -->
+      <rect x="200" y="30" width="60" height="90" rx="4" fill="#2A2A2A" stroke="#555" stroke-width="1.5"/>
+      <rect x="200" y="30" width="60" height="8" rx="2" fill="#333"/>
+      <text x="230" y="80" text-anchor="middle" font-family="Inter" font-size="8" fill="#555">📦 CONTENEUR</text>
+
+      <!-- Porte D qui s'ouvre -->
+      <g style="transform-origin:200px 75px;animation:door-open 3s ease-in-out infinite">
+        <rect x="178" y="50" width="22" height="50" rx="2" fill="#3A3A3A" stroke="#666" stroke-width="1"/>
+        <circle cx="179" cy="75" r="2" fill="#888"/>
+      </g>
+
+      <!-- Personne SUR LE CÔTÉ (safe) -->
+      <g>
+        <circle cx="305" cy="60" r="8" fill="#5A9E1B" opacity=".8"/>
+        <rect cx="305" cy="68" x="301" y="68" width="8" height="18" rx="3" fill="#5A9E1B" opacity=".7"/>
+        <text x="305" y="100" text-anchor="middle" font-family="Inter" font-size="16" style="animation:check-appear 3s ease-in-out infinite">✅</text>
+      </g>
+
+      <!-- Flèche côté -->
+      <line x1="270" y1="75" x2="295" y2="75" stroke="#5A9E1B" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="282" y="70" text-anchor="middle" font-family="Inter" font-size="8" fill="#8FD44F">côté →</text>
+
+      <!-- Labels bas -->
+      <text x="80" y="135" text-anchor="middle" font-family="Inter" font-size="9" fill="#DC2626" font-weight="700">Chute possible</text>
+      <text x="245" y="135" text-anchor="middle" font-family="Inter" font-size="9" fill="#5A9E1B" font-weight="700">Position sécurisée</text>
+    </svg>
+  </div>
+
+  <div class="tuto-text">
+    <div class="tuto-rule">La règle absolue</div>
+    <div class="tuto-desc">À l'ouverture d'un conteneur, des marchandises peuvent tomber sous pression. Se placer face à la porte = risque de chute sur l'opérateur. Toujours se positionner sur le côté avant d'ouvrir.</div>
+    <div class="tuto-dos">
+      <div class="do">✅ Se positionner sur le côté de la porte</div>
+      <div class="dont">⛔ Jamais rester face à la porte</div>
+      <div class="do">✅ Inspecter avant d'entrer</div>
+      <div class="dont">⛔ Entrer sans inspecter d'abord</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showOnlyRequestedTuto(){
+  const id=window.location.hash.replace('#','');
+  if(!id)return;
+  document.querySelectorAll('.tuto-card').forEach(card=>{
+    card.style.display=card.id===id?'block':'none';
+  });
+  const title=document.querySelector('.page-title');
+  if(title)title.style.display='none';
+  const selected=document.getElementById(id);
+  if(selected)selected.scrollIntoView({block:'start'});
+}
+showOnlyRequestedTuto();
+window.addEventListener('hashchange',showOnlyRequestedTuto);
+</script>
+</body>
+</html>

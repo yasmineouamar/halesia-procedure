@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#B4FF04;--gl:#F4FFD8;--gd:#315000;--r:#DC2626;--rl:#FEE2E2;--o:#D97706;--ol:#FEF3C7;--b:#1A6AAB;--bl:#E6F1FB;--p:#7C3AED;--bg:#F7F8F6;--card:#fff;--bd:#D8DDD5;--tx:#111;--tx2:#444B52;--tx3:#737B82}
+body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,#FFFFFF 0,#F7F8F6 220px,#F2F4F1 100%);color:var(--tx);min-height:100vh;-webkit-tap-highlight-color:transparent}
+body::before{display:none}
+
+/* NAV */
+.nav{background:rgba(255,255,255,.96);height:70px;display:flex;align-items:center;padding:0 22px;gap:18px;position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(17,17,17,.08);box-shadow:0 10px 30px rgba(15,23,42,.05);backdrop-filter:blur(16px)}
+.logo{height:34px;width:auto;display:block;border-radius:0;background:transparent;object-fit:contain;padding:0}
+.nav-t{color:#59616B;font-size:17px;font-weight:700;flex:1}
+.back{background:var(--g);color:var(--tx);border:1px solid rgba(17,17,17,.12);border-radius:13px;padding:10px 16px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;display:none;box-shadow:0 8px 18px rgba(180,255,4,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+.back.on{display:block}
+
+/* PAGES */
+#home{display:block}
+#taskpage{display:none}
+#steppage{display:none}
+
+/* ── HOME ── */
+.hero{background:transparent;padding:34px 22px 26px;position:relative;overflow:hidden;text-align:center}
+.hero::before{display:none}
+.hero>*{position:relative;z-index:1}
+.hero-tag{display:none}
+.hero-t{display:inline-flex;gap:8px;background:var(--g);color:#111;font-size:30px;font-weight:900;line-height:1;margin:0 auto 12px;letter-spacing:0;padding:12px 18px;border-radius:14px;border:1px solid rgba(17,17,17,.12);box-shadow:0 10px 24px rgba(180,255,4,.24)}
+.hero-t em{color:#111;font-style:normal}
+.hero-s{font-size:14px;color:#626A73;line-height:1.7}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.stat{background:rgba(255,255,255,.86);border:1px solid rgba(17,17,17,.08);border-radius:14px;padding:13px 8px;text-align:center;box-shadow:0 14px 32px rgba(15,23,42,.06)}
+.stat-n{font-size:28px;font-weight:900;color:#111}
+.stat-l{font-size:11px;color:#737B82;margin-top:2px}
+
+/* CATEGORY PILLS */
+.cats{display:flex;gap:4px;margin:18px auto 16px;padding:5px;overflow-x:auto;scrollbar-width:none;justify-content:center;background:#EEF1F4;border:1px solid #D7DDE2;border-radius:18px;width:max-content;max-width:calc(100% - 32px);box-shadow:inset 0 1px 1px rgba(255,255,255,.85),0 10px 26px rgba(15,23,42,.06)}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex-shrink:0;padding:11px 20px;border-radius:13px;border:1px solid transparent;font-size:14px;font-weight:800;background:transparent;color:#404852;cursor:pointer;transition:all .15s}
+.cat.on{background:var(--g);color:var(--tx);border-color:rgba(17,17,17,.12);box-shadow:0 8px 18px rgba(180,255,4,.28),inset 0 1px 0 rgba(255,255,255,.65)}
+
+/* TASK GRID — big tiles */
+.task-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px 22px}
+.sec-label{grid-column:1/-1;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--tx3);padding:4px 0 0;display:flex;align-items:center;gap:8px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--bd)}
+
+.tcard{background:rgba(255,255,255,.9);border-radius:14px;border:1px solid rgba(17,17,17,.08);padding:16px;cursor:pointer;transition:all .18s;display:flex;flex-direction:column;gap:10px;min-height:140px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(15,23,42,.06)}
+.tcard::before{display:none}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,23,42,.1);border-color:#CDD4CE}
+.tcard:active{transform:scale(.97)}
+.tcard-icon{font-size:34px;line-height:1}
+.tcard-name{font-size:16px;font-weight:800;color:var(--tx);line-height:1.25}
+.tcard-ref{font-size:12px;color:var(--tx3);font-weight:500}
+.tcard-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.tcard-steps{font-size:12px;font-weight:600;color:var(--tx3)}
+.badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px}
+.bG{background:var(--gl);color:var(--gd)}
+.bO{background:var(--ol);color:var(--o)}
+.bR{background:var(--rl);color:var(--r)}
+.bP{background:#EDE9FE;color:#5B21B6}
+
+/* ── TASK PAGE (steps grid) ── */
+.tp-hero{padding:28px 22px 22px;position:relative;overflow:hidden;background:rgba(255,255,255,.68);border-bottom:1px solid rgba(17,17,17,.08)}
+.tp-hero::before{display:none}
+.tp-hero::after{display:none}
+.tp-hero>*{position:relative;z-index:1}
+.tp-label{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#737B82;margin-bottom:6px}
+.tp-title{font-size:25px;font-weight:900;color:#111;margin-bottom:4px;line-height:1.2}
+.tp-sub{font-size:13px;color:#626A73}
+.tp-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tp-chip{font-size:11px;font-weight:800;padding:6px 11px;border-radius:14px;background:#EEF1F4;color:#404852;border:1px solid #D7DDE2}
+
+/* EPI BAR */
+.epi-bar{background:rgba(255,255,255,.88);border-bottom:1px solid rgba(17,17,17,.08);padding:14px 18px}
+.epi-bar-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--r);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.epi-row{display:flex;gap:10px;flex-wrap:wrap}
+.epi-pill{display:flex;align-items:center;gap:12px;background:#FFF5F5;border:1px solid #FCA5A5;border-radius:14px;padding:12px 15px;min-height:92px}
+.epi-img{width:68px;height:68px;object-fit:contain;flex-shrink:0}
+.epi-i{width:68px;height:68px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #FCA5A5;border-radius:12px;color:#7F1D1D;font-size:15px;font-weight:900;flex-shrink:0}
+.epi-n{font-size:15px;font-weight:800;color:#7F1D1D}
+
+/* PROGRESS */
+.prog-section{padding:14px 18px;background:rgba(255,255,255,.88);border-bottom:1px solid rgba(17,17,17,.08);display:flex;align-items:center;gap:12px}
+.prog-track{flex:1;background:#E5E9E3;border-radius:6px;height:8px}
+.prog-fill{height:8px;border-radius:6px;background:var(--g);transition:width .4s ease;width:0%}
+.prog-txt{font-size:14px;font-weight:800;color:#111;white-space:nowrap}
+
+/* STEP GRID — BIG SQUARES */
+.step-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 18px}
+.step-card{border-radius:14px;border:1px solid rgba(17,17,17,.08);padding:16px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;gap:8px;min-height:150px;position:relative;box-shadow:0 14px 34px rgba(15,23,42,.06)}
+.step-card.done{border-color:var(--g)!important;background:var(--gl)!important;opacity:.7}
+.step-card.done .step-n{background:var(--g)!important}
+.step-card.done::after{content:'✓';position:absolute;top:12px;right:14px;font-size:22px;font-weight:900;color:var(--g)}
+.step-card:active{transform:scale(.96)}
+.step-card.normal{background:rgba(255,255,255,.9)}
+.step-card.crit{background:#FFFBF0;border-color:#FCD34D;border-left:4px solid var(--o)}
+.step-card.sec{background:#FFF5F5;border-color:#FCA5A5;border-left:4px solid var(--r)}
+
+.step-n{width:34px;height:34px;border-radius:11px;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;color:#111;flex-shrink:0;border:1px solid rgba(17,17,17,.1)}
+.step-t{font-size:16px;font-weight:800;color:var(--tx);line-height:1.2}
+.step-d{font-size:13px;color:var(--tx2);line-height:1.55;flex:1}
+.step-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.step-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.step-check{align-self:flex-start;border:1px solid rgba(17,17,17,.12);background:#fff;color:#404852;border-radius:12px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;transition:all .15s}
+.step-check.done{background:var(--g);color:#111;border-color:rgba(17,17,17,.14);box-shadow:0 8px 18px rgba(180,255,4,.24)}
+.tuto-btn{border:1px solid rgba(17,17,17,.12);background:#111;color:#fff;border-radius:12px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;transition:all .15s}
+.tuto-btn:active,.step-check:active{transform:scale(.97)}
+.stag{font-size:11px;font-weight:600;padding:3px 7px;border-radius:20px}
+.sr{background:var(--rl);color:var(--r)}
+.so{background:var(--ol);color:var(--o)}
+.sg{background:var(--gl);color:var(--gd)}
+.sb{background:var(--bl);color:var(--b)}
+.sp{background:#EDE9FE;color:#5B21B6}
+
+/* ANOMALY / TIPS full width */
+.full-card{grid-column:1/-1;border-radius:14px;border:1px solid;padding:16px;box-shadow:0 14px 34px rgba(15,23,42,.06)}
+.full-card.red{background:var(--rl);border-color:#FCA5A5}
+.full-card.green{background:var(--gl);border-color:#C0DD97}
+.fc-t{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.fc-t.red{color:var(--r)}
+.fc-t.green{color:var(--gd)}
+.fc-item{font-size:15px;display:flex;gap:8px;margin-bottom:7px;line-height:1.55;font-weight:500}
+.fc-item.red{color:#7F1D1D}
+.fc-item.green{color:#27500A}
+
+.pad{height:40px;grid-column:1/-1}
+
+.tuto-modal{position:fixed;inset:0;background:rgba(17,17,17,.58);z-index:500;display:none;padding:18px}
+.tuto-modal.on{display:flex;align-items:center;justify-content:center}
+.tuto-box{background:#fff;border-radius:18px;width:min(960px,100%);height:min(760px,92vh);overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.28);display:flex;flex-direction:column}
+.tuto-top{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;border-bottom:1px solid var(--bd)}
+.tuto-modal-title{font-size:16px;font-weight:900;color:#111}
+.tuto-close{border:none;background:var(--g);color:#111;border-radius:12px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer}
+.tuto-frame{border:0;width:100%;flex:1;background:#fff}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <img class="logo" src="logo halesia.jpeg" alt="Halesia">
+  <span class="nav-t" id="navT">Guide Opérateur</span>
+  <button class="back" id="backBtn" onclick="goBack()">← Retour</button>
+</div>
+
+<!-- ══ HOME ══ -->
+<div id="home">
+  <div class="hero">
+    <div class="hero-t"><span>Guide</span><em>Opérateur</em></div>
+    <div class="hero-s">Tapez sur votre tâche pour voir les étapes.<br>Cochez chaque étape au fur et à mesure.</div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">8</div><div class="stat-l">Procédures</div></div>
+      <div class="stat"><div class="stat-n">5</div><div class="stat-l">Assemblages</div></div>
+      <div class="stat"><div class="stat-n">24</div><div class="stat-l">Règles SST</div></div>
+    </div>
+  </div>
+
+  <div class="cats">
+    <div class="cat on" onclick="setCat('all',this)">Tout</div>
+    <div class="cat" onclick="setCat('reception',this)">Réception</div>
+    <div class="cat" onclick="setCat('production',this)">Production</div>
+    <div class="cat" onclick="setCat('assemblage',this)">Assemblage</div>
+  </div>
+
+  <div class="task-grid" id="taskGrid">
+
+    <div class="sec-label" data-cat="reception">Réception & Logistique</div>
+
+    <div class="tcard" data-cat="reception" onclick="openTask('t1')" style="border-color:#BDD9EE">
+      <div class="tcard-name">Déchargement & Réception</div>
+      <div class="tcard-ref">WI-01</div>
+      <div class="tcard-bottom"><span class="tcard-steps">7 étapes</span><span class="badge bO">Engins</span></div>
+    </div>
+
+    <div class="tcard" data-cat="reception" onclick="openTask('t2')" style="border-color:#C0DD97">
+      <div class="tcard-name">Manutention Cartons → Racks</div>
+      <div class="tcard-ref">WI-02</div>
+      <div class="tcard-bottom"><span class="tcard-steps">7 étapes</span><span class="badge bG">Manuel</span></div>
+    </div>
+
+    <div class="tcard" data-cat="reception" onclick="openTask('t3')" style="border-color:#FCD34D">
+      <div class="tcard-name">Manutention Palettes → Racks</div>
+      <div class="tcard-ref">WI-03</div>
+      <div class="tcard-bottom"><span class="tcard-steps">7 étapes</span><span class="badge bO">Chariot</span></div>
+    </div>
+
+    <div class="sec-label" data-cat="production">Production</div>
+
+    <div class="tcard" data-cat="production" onclick="openTask('t4')" style="border-color:#FCA5A5">
+      <div class="tcard-name">Coupe des Fils Électriques</div>
+      <div class="tcard-ref">WI-04</div>
+      <div class="tcard-bottom"><span class="tcard-steps">8 étapes</span><span class="badge bR">Machine</span></div>
+    </div>
+
+    <div class="tcard" data-cat="production" onclick="openTask('t5')" style="border-color:#FCA5A5">
+      <div class="tcard-name">Coupe des Profilés</div>
+      <div class="tcard-ref">WI-05</div>
+      <div class="tcard-bottom"><span class="tcard-steps">8 étapes</span><span class="badge bR">Machine</span></div>
+    </div>
+
+    <div class="tcard" data-cat="production" onclick="openTask('t6')" style="border-color:#DDD6FE">
+      <div class="tcard-name">Packaging Filmeuse</div>
+      <div class="tcard-ref">WI-06</div>
+      <div class="tcard-bottom"><span class="tcard-steps">6 étapes</span><span class="badge bP">Standard</span></div>
+    </div>
+
+    <div class="sec-label" data-cat="assemblage">Assemblages</div>
+
+    <div class="tcard" data-cat="assemblage" onclick="openTask('a1')" style="border-color:#C0DD97">
+      <div class="tcard-icon">🟢</div>
+      <div class="tcard-name">Assemblage SILVA</div>
+      <div class="tcard-ref">WI-ASM-01 · 3 m</div>
+      <div class="tcard-bottom"><span class="tcard-steps">10 étapes</span><span class="badge bO">Élec.</span></div>
+    </div>
+
+    <div class="tcard" data-cat="assemblage" onclick="openTask('a2')" style="border-color:#BDD9EE">
+      <div class="tcard-icon">🔵</div>
+      <div class="tcard-name">Assemblage OYAT</div>
+      <div class="tcard-ref">WI-ASM-02 · Laminaire</div>
+      <div class="tcard-bottom"><span class="tcard-steps">8 étapes</span><span class="badge bO">Élec.</span></div>
+    </div>
+
+    <div class="tcard" data-cat="assemblage" onclick="openTask('a3')" style="border-color:#FCD34D">
+      <div class="tcard-icon">🟡</div>
+      <div class="tcard-name">Assemblage TAXUS</div>
+      <div class="tcard-ref">WI-ASM-03 · Long moyen</div>
+      <div class="tcard-bottom"><span class="tcard-steps">8 étapes</span><span class="badge bO">Élec.</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ TASK PAGE ══ -->
+<div id="taskpage"></div>
+
+<div class="tuto-modal" id="tutoModal" onclick="closeTuto()">
+  <div class="tuto-box" onclick="event.stopPropagation()">
+    <div class="tuto-top">
+      <div class="tuto-modal-title" id="tutoModalTitle">Tutoriel</div>
+      <button class="tuto-close" onclick="closeTuto()">Fermer</button>
+    </div>
+    <iframe class="tuto-frame" id="tutoFrame" title="Tutoriel opérateur"></iframe>
+  </div>
+</div>
+
+<script>
+const D={
+  t1:{color:'#1A6AAB',bg:'linear-gradient(145deg,#0A2040,#1A5A9A)',label:'WI-01 · Réception',title:'Déchargement & Réception',sub:'Poste Réception',chips:['🚛 Engins','💻 Odoo','⏱ ~20 min'],
+    epi:[{img:'bottes .png',n:'Chaussures sécu'},{img:'gilet HV.png',n:'Gilet HV'},{img:'gants.png',n:'Gants'},{img:'casque.png',n:'Casque'}],
+    steps:[
+      {t:'Vérifier les documents',d:'Récupérer le bon de livraison. Comparer avec le bon de commande : fournisseur, références, quantités.',tags:[{l:'⏱ 60 sec',c:'b'}],type:'normal'},
+      {t:'Contrôler le conteneur',d:'Vérifier le numéro du conteneur à l\'arrivée. Correspondance avec les documents.',tags:[],type:'normal'},
+      {t:'Ouvrir & Inspecter',d:'Se positionner SUR LE CÔTÉ de la porte. Inspecter avant d\'entrer.',tags:[{l:'🔴 Position côté',c:'r'}],type:'sec',tuto:'conteneur'},
+      {t:'Inspecter les palettes',d:'Vérifier l\'état avant déchargement. Photographier tout défaut visible.',tags:[{l:'⏱ 150 sec',c:'b'},{l:'👁 Visuel',c:'o'}],type:'crit',tuto:'inspection'},
+      {t:'Décharger les palettes',d:'Fourches entièrement engagées. Lever à 5 cm, vérifier équilibre, déplacer à 20 cm du sol.',tags:[{l:'⏱ 600 sec',c:'b'},{l:'🔴 Chute palette',c:'r'}],type:'sec',tuto:'fourches'},
+      {t:'Vérifier chaque palette',d:'Références, quantité, intégrité du film. 1 carton sur 5 ouvert minimum. Étiqueter.',tags:[{l:'⏱ 300 sec',c:'b'},{l:'👁 Qualité',c:'o'}],type:'crit'},
+      {t:'Confirmer dans Odoo',d:'Scanner le bon de livraison sur Odoo. Confirmer la réception et définir l\'emplacement.',tags:[{l:'💻 Odoo',c:'p'}],type:'normal'},
+    ],
+    anomaly:['Photographier le défaut immédiatement','Noter sur le bon de livraison','Isoler en zone litige','Alerter le superviseur sans délai'],
+    tips:['Toujours sur le côté à l\'ouverture','Fourches entièrement engagées avant levée','1 carton / 5 minimum pour vérification','Odoo obligatoire après chaque réception']
+  },
+  t2:{color:'#B4FF04',bg:'linear-gradient(145deg,#0F2A06,#2A6A08)',label:'WI-02 · Stockage',title:'Manutention Cartons',sub:'Poste Logistique',chips:['< 15 kg manuel','💻 Odoo'],
+    epi:[{img:'bottes .png',n:'Chaussures sécu'},{img:'gants.png',n:'Gants'}],
+    steps:[
+      {t:'Identifier le carton',d:'Repérer la référence et l\'emplacement cible dans le rack.',tags:[],type:'normal'},
+      {t:'Vérifier le poids',d:'Plus de 15 kg → transpalette ou chariot obligatoire. Moins de 15 kg → manuel possible.',tags:[{l:'⚠ 15 kg max manuel',c:'r'}],type:'sec'},
+      {t:'Dégager le couloir',d:'Couloir dégagé et absence de piétons avant tout déplacement.',tags:[{l:'🔴 Sécurité',c:'r'}],type:'sec'},
+      {t:'Transporter',d:'Respecter sens de circulation. Vitesse réduite en toutes circonstances.',tags:[],type:'normal'},
+      {t:'Stocker en hauteur',d:'Chariot face au rack, monter à bonne hauteur, glisser sans forcer.',tags:[{l:'⚠ Hauteur',c:'o'}],type:'crit'},
+      {t:'Vérifier la stabilité',d:'Carton ne dépasse pas des rails. Accès issues de secours dégagé.',tags:[],type:'normal'},
+      {t:'Mettre à jour Odoo',d:'Enregistrer l\'emplacement exact dans l\'ERP Odoo.',tags:[{l:'💻 Odoo',c:'p'}],type:'normal'},
+    ],
+    anomaly:['Carton endommagé → ne pas stocker en hauteur','Voie non dégagée → attendre','Instabilité → repositionner d\'abord'],
+    tips:['15 kg max en manuel','Dégager la voie avant tout mouvement','Odoo mis à jour systématiquement']
+  },
+  t3:{color:'#D97706',bg:'linear-gradient(145deg,#2A1400,#7A4200)',label:'WI-03 · Stockage',title:'Manutention Palettes',sub:'Chariot élévateur · Logistique',chips:['🚜 Chariot','Max 1 800 kg','💻 Odoo'],
+    epi:[{img:'bottes .png',n:'Chaussures sécu'},{img:'gilet HV.png',n:'Gilet HV'}],
+    steps:[
+      {t:'Identifier la palette',d:'Repérer la référence et l\'emplacement cible.',tags:[],type:'normal'},
+      {t:'Vérifier le poids',d:'Plus de 15 kg → chariot élévateur OBLIGATOIRE. Pas d\'exception.',tags:[{l:'🔴 Chariot obligatoire',c:'r'}],type:'sec'},
+      {t:'Vérifier la voie',d:'Sol propre, sec, voie libre. Vérification obligatoire avant chaque déplacement.',tags:[{l:'🔴 Sécurité sol',c:'r'}],type:'sec'},
+      {t:'Charger la palette',d:'Centrer les fourches. Insérer complètement. Soulever légèrement pour tester la stabilité.',tags:[],type:'normal'},
+      {t:'Transporter',d:'Vitesse réduite. Sens de circulation. Visibilité dégagée en permanence.',tags:[],type:'normal',tuto:'fourches'},
+      {t:'Stocker en hauteur',d:'Monter à la hauteur cible. Fourches dans les rails sans heurter. Descendre doucement.',tags:[{l:'⚠ Hauteur',c:'o'}],type:'crit'},
+      {t:'Vérifier & Odoo',d:'Palette ne dépasse pas du rack. Renseigner l\'emplacement dans Odoo.',tags:[{l:'💻 Odoo',c:'p'}],type:'normal'},
+    ],
+    anomaly:['Palette instable → ne pas stocker en hauteur','Charge max dépassée → signaler maintenance','Anomalie → remonter au responsable'],
+    tips:['Fourches entièrement engagées avant levée','Ne jamais dépasser la charge max du rack','Odoo après chaque dépôt']
+  },
+  t4:{color:'#DC2626',bg:'linear-gradient(145deg,#3A0606,#8A1818)',label:'WI-04 · Production',title:'Coupe des Fils Électriques',sub:'Machine à couper · Production',chips:['⚡ 230V','🔴 Machine'],
+    epi:[{img:'gants.png',n:'Gants anti-coupure'},{img:'lunettes .png',n:'Lunettes sécu'}],
+    steps:[
+      {t:'Consulter le bon',d:'Identifier les références, longueurs et quantités à produire.',tags:[],type:'normal'},
+      {t:'Mettre les EPI',d:'Gants anti-coupure + lunettes. OBLIGATOIRE avant tout démarrage machine.',tags:[{l:'🔴 EPI avant tout',c:'r'}],type:'sec'},
+      {t:'Positionner la bobine',d:'Placer la bobine sur le dévidoir. Déroulement sans contrainte.',tags:[],type:'normal'},
+      {t:'Configurer la machine',d:'Régler à la longueur définie sur le bon de coupe.',tags:[],type:'normal'},
+      {t:'Coupe test ⚠',d:'Réaliser une coupe test. Contrôler le premier échantillon AVANT de lancer la série.',tags:[{l:'👁 Test obligatoire',c:'o'}],type:'crit',tuto:'coupeTest'},
+      {t:'Production en série',d:'Procéder à la coupe en série. Vérifier chaque lot : longueur et qualité des extrémités.',tags:[],type:'normal'},
+      {t:'Conditionner',d:'Ranger par référence dans les bacs de kitting identifiés.',tags:[],type:'normal'},
+      {t:'Nettoyer la machine',d:'Nettoyage machine en fin d\'opération. Obligatoire.',tags:[{l:'✅ Fin de cycle',c:'g'}],type:'normal'},
+    ],
+    anomaly:['Interrompre immédiatement la production','Nouveau réglage avant de reprendre','Informer le responsable','Protections jamais neutralisées'],
+    tips:['EPI obligatoires à tout moment','Coupe test avant toute série','Protections machine jamais retirées']
+  },
+  t5:{color:'#DC2626',bg:'linear-gradient(145deg,#3A0606,#8A1818)',label:'WI-05 · Production',title:'Coupe des Profilés',sub:'Machine · Poste Production',chips:['⚡ 230V + Air','🔴 Machine','🎧 Bruit'],
+    epi:[{img:'gants.png',n:'Gants anti-coupure'},{img:'lunettes .png',n:'Lunettes sécu'},{img:'stop bruit.png',n:'Protections auditives'}],
+    steps:[
+      {t:'Consulter le plan',d:'Identifier longueurs, angles et quantités à produire.',tags:[],type:'normal'},
+      {t:'Mettre les EPI complets',d:'Gants + lunettes + protections auditives. EPI complet AVANT démarrage.',tags:[{l:'🔴 EPI complet',c:'r'}],type:'sec'},
+      {t:'Vérifier la machine',d:'Lames, protections, arrêt d\'urgence, alimentation électrique et air comprimé.',tags:[{l:'⚠ Check obligatoire',c:'o'}],type:'crit',tuto:'checkMachine'},
+      {t:'Charger & programmer',d:'Charger le profilé. Programmer longueur et paramètres selon le plan.',tags:[],type:'normal'},
+      {t:'Coupe test ⚠',d:'Réaliser une coupe test. Contrôler la longueur AVANT de lancer la série.',tags:[{l:'👁 Test obligatoire',c:'o'}],type:'crit',tuto:'coupeTest'},
+      {t:'Production en série',d:'Lancer la production. Poste dégagé. Contrôler : longueur, angle, bavures.',tags:[],type:'normal'},
+      {t:'Évacuer les chutes',d:'Aspiration ou balai pour chutes et copeaux. Poste propre.',tags:[],type:'normal'},
+      {t:'Ranger par référence',d:'Ranger les profilés par référence dans la zone dédiée.',tags:[{l:'✅ Final',c:'g'}],type:'normal'},
+    ],
+    anomaly:['Dérive de coupe → interrompre immédiatement','Nouveau réglage + informer maintenance','Arrêt urgence toujours accessible'],
+    tips:['Coupe test avant toute série','Poste dégagé pendant toute la production','Arrêt urgence visible et accessible']
+  },
+  t6:{color:'#7C3AED',bg:'linear-gradient(145deg,#1A0A3A,#4A1A8A)',label:'WI-06 · Expédition',title:'Packaging Filmeuse',sub:'Conditionnement · Expédition',chips:['⚡ 230V'],
+    epi:[{img:'gants.png',n:'Gants anti-coupure'}],
+    steps:[
+      {t:'Consulter la fiche',d:'Déterminer le conditionnement requis selon la fiche produit.',tags:[],type:'normal'},
+      {t:'Vérifier la filmeuse',d:'Film présent, tension correcte, dispositif de coupe OK. Centrer le colis.',tags:[{l:'⚠ Check machine',c:'o'}],type:'crit',tuto:'filmeuse'},
+      {t:'Fixer et lancer',d:'Fixer le début du film sur le colis. Lancer l\'enroulement.',tags:[],type:'normal'},
+      {t:'Contrôler l\'enroulement',d:'Tension et recouvrement réguliers pendant tout le cycle.',tags:[{l:'👁 Contrôle',c:'o'}],type:'crit'},
+      {t:'Terminer le cycle',d:'Couper le film et rabattre l\'extrémité proprement.',tags:[],type:'normal'},
+      {t:'Déposer & nettoyer',d:'Déposer en zone expédition. Nettoyer la machine après utilisation.',tags:[{l:'✅ Final',c:'g'}],type:'normal'},
+    ],
+    anomaly:['Déchirure → interrompre et recommencer','Mauvais enroulement → interrompre et recommencer'],
+    tips:['Vérifier la filmeuse avant chaque cycle','Tension régulière pendant tout l\'enroulement','Nettoyage après chaque utilisation']
+  },
+  a1:{color:'#B4FF04',bg:'linear-gradient(145deg,#082004,#1A4A06)',label:'WI-ASM-01 · Assemblage',title:'Assemblage SILVA',sub:'Profilé 3 m · Poste Assemblage',chips:['⚡ Électrique','🔩 Gabarit requis','📏 Servante'],
+    epi:[{img:'gants.png',n:'Gants anti-coupure'},{img:'lunettes .png',n:'Lunettes sécu'}],
+    steps:[
+      {t:'Préparer les composants',d:'Consulter la nomenclature. Rassembler tous les composants sur le poste.',tags:[],type:'normal'},
+      {t:'Positionner le profilé',d:'Placer sur la SERVANTE À ROULEAUX à hauteur de travail. Vérifier stabilité.',tags:[{l:'🔴 Servante obligatoire',c:'r'}],type:'sec',tuto:'servante'},
+      {t:'Fixer la grenouillère',d:'3 rivets 4×8 avec le GABARIT de positionnement.',tags:[{l:'⚠ Gabarit',c:'o'}],type:'crit',tuto:'gabarit'},
+      {t:'Visser le driver',d:'Au milieu du profilé. 4 vis M4×8.',tags:[],type:'normal',tuto:'driver'},
+      {t:'Poser le crochet',d:'Autre extrémité. 2 rivets 4×8 avec le GABARIT.',tags:[{l:'⚠ Gabarit',c:'o'}],type:'crit',tuto:'gabarit'},
+      {t:'Installer les PCB',d:'Du CENTRE vers les extrémités. Connecteurs vers LE HAUT. Espacement au gabarit.',tags:[{l:'⚠ Orientation ↑',c:'o'}],type:'crit',tuto:'pcb'},
+      {t:'Câbler les PCB',d:'Câbles silicone 90 mm. Driver : BLANC (+) et NOIR (−). Ne jamais inverser !',tags:[{l:'🔴 Blanc+ Noir−',c:'r'}],type:'sec',tuto:'polarite'},
+      {t:'Éclisse & connecteurs',d:'Éclisse gauche, 3 vis torx 4×8. Connecteurs 5 pôles : mâle gauche, femelle droite.',tags:[],type:'normal'},
+      {t:'Serre-câbles & étiquettes',d:'Poser les serre-câbles. Apposer les étiquettes de conformité.',tags:[],type:'normal'},
+      {t:'Contrôle visuel final',d:'Vérifier alignement, connecteurs, câblage. Orienter vers poste de test.',tags:[{l:'✅ Contrôle final',c:'g'}],type:'normal'},
+    ],
+    anomaly:['Mauvais alignement → reprendre l\'étape','Connecteurs inversés → corriger AVANT mise sous tension','Anomalie électrique → STOP + responsable','Ne jamais mettre sous tension sans validation'],
+    tips:['Gabarit obligatoire pour tous les rivets','Blanc (+) Noir (−) — toujours vérifier','PCB du centre vers les extrémités','Servante obligatoire pour profilé 3 m']
+  },
+  a2:{color:'#1A6AAB',bg:'linear-gradient(145deg,#04142A,#0A3A6A)',label:'WI-ASM-02 · Assemblage',title:'Assemblage OYAT',sub:'Petit laminaire · Assemblage',chips:['⚡ Électrique'],
+    epi:[{img:'gants.png',n:'Gants anti-coupure'},{img:'lunettes .png',n:'Lunettes sécu'}],
+    steps:[
+      {t:'Consulter la fiche',d:'Identifier les composants selon la fiche de montage. Les préparer sur le poste.',tags:[],type:'normal'},
+      {t:'Déballer le boîtier',d:'Déballer et disposer tous les éléments sur le poste de travail.',tags:[],type:'normal'},
+      {t:'Fixer le driver',d:'Fixer le driver dans le boîtier avec les vis fournies.',tags:[],type:'normal',tuto:'driver'},
+      {t:'Poser les PCB',d:'Aux emplacements repérés. Connecteurs bien orientés. Vérifier avant de fixer.',tags:[{l:'⚠ Orientation',c:'o'}],type:'crit'},
+      {t:'Câblage interne',d:'Alimentation et liaisons entre PCB selon le plan. RESPECTER la polarité.',tags:[{l:'🔴 Polarité !',c:'r'}],type:'sec',tuto:'polarite'},
+      {t:'Vérifier la continuité',d:'Continuité électrique et isolation AVANT fermeture du boîtier.',tags:[{l:'👁 Contrôle',c:'o'}],type:'crit',tuto:'continuite'},
+      {t:'Fermer le boîtier',d:'Refermer et visser le couvercle.',tags:[],type:'normal'},
+      {t:'Étiquette & contrôle',d:'Apposer l\'étiquette de référence. Contrôler l\'aspect final.',tags:[{l:'✅ Final',c:'g'}],type:'normal'},
+    ],
+    anomaly:['Polarité incorrecte → reprendre le câblage','Continuité non OK → ne pas fermer le boîtier','Anomalie → signaler avant mise sous tension'],
+    tips:['Polarité impérative — vérifier avant connexion','Continuité vérifiée avant fermeture','Connecteurs orientés dès la pose']
+  },
+  a3:{color:'#D97706',bg:'linear-gradient(145deg,#2A1800,#7A4200)',label:'WI-ASM-03 · Assemblage',title:'Assemblage TAXUS',sub:'Long moyen · Poste Assemblage',chips:['⚡ Électrique','📏 Servante si >1,5 m'],
+    epi:[{img:'gants.png',n:'Gants anti-coupure'},{img:'lunettes .png',n:'Lunettes sécu'}],
+    steps:[
+      {t:'Consulter la nomenclature',d:'Identifier tous les composants.',tags:[],type:'normal'},
+      {t:'Positionner le profilé',d:'Support adapté. Servante à rouleaux OBLIGATOIRE si longueur > 1,5 m.',tags:[{l:'🔴 Servante si >1,5m',c:'r'}],type:'sec',tuto:'servante'},
+      {t:'Fixer les éclisses',d:'Aux extrémités avec les rivets prévus.',tags:[],type:'normal'},
+      {t:'Visser le driver',d:'Emplacement central — respecter la position.',tags:[],type:'normal',tuto:'driver'},
+      {t:'Installer les PCB',d:'Du CENTRE vers les extrémités. Connecteurs vers l\'extérieur.',tags:[{l:'⚠ Orientation →',c:'o'}],type:'crit',tuto:'pcb'},
+      {t:'Connecter PCB & driver',d:'Selon le schéma de câblage. Respecter impérativement la polarité.',tags:[{l:'🔴 Polarité !',c:'r'}],type:'sec',tuto:'polarite'},
+      {t:'Vérifier la continuité',d:'Continuité électrique et intégrité des connexions.',tags:[{l:'👁 Contrôle',c:'o'}],type:'crit',tuto:'continuite'},
+      {t:'Serre-câbles & étiquette',d:'Mettre les serre-câbles. Étiqueter le produit.',tags:[{l:'✅ Final',c:'g'}],type:'normal'},
+    ],
+    anomaly:['Servante obligatoire >1,5 m — pas d\'exception','Polarité incorrecte → reprendre le câblage','Continuité non OK → ne pas livrer au test'],
+    tips:['Servante si longueur >1,5 m','Centre vers extrémités pour les PCB','Schéma de câblage toujours consulté']
+  }
+};
+
+const tagCls={r:'sr',o:'so',g:'sg',b:'sb',p:'sp'};
+const tutos={
+  polarite:{title:'Tutoriel · Polarité du câblage',file:'tutos_animations_etapes_critiques.html',anchor:'tuto-polarite'},
+  fourches:{title:'Tutoriel · Hauteur des fourches',file:'tutos_animations_etapes_critiques.html',anchor:'tuto-fourches'},
+  pcb:{title:'Tutoriel · Installation des PCB',file:'tutos_animations_etapes_critiques.html',anchor:'tuto-pcb'},
+  conteneur:{title:'Tutoriel · Ouverture du conteneur',file:'tutos_animations_etapes_critiques.html',anchor:'tuto-conteneur'},
+  gabarit:{title:'Tutoriel · Gabarit de rivetage',file:'tutos_animations_etapes_critiques_2.html',anchor:'tuto-gabarit'},
+  servante:{title:'Tutoriel · Servante à rouleaux',file:'tutos_animations_etapes_critiques_2.html',anchor:'tuto-servante'},
+  coupeTest:{title:'Tutoriel · Coupe test',file:'tutos_animations_etapes_critiques_2.html',anchor:'tuto-coupe-test'},
+  continuite:{title:'Tutoriel · Continuité électrique',file:'tutos_animations_etapes_critiques_2.html',anchor:'tuto-continuite'},
+  inspection:{title:'Tutoriel · Inspection visuelle',file:'tutos_animations_etapes_critiques_2.html',anchor:'tuto-inspection'},
+  checkMachine:{title:'Tutoriel · Check machine',file:'tutos_animations_etapes_critiques_2.html',anchor:'tuto-check-machine'},
+  filmeuse:{title:'Tutoriel · Vérifier la filmeuse',file:'tutos_animations_etapes_critiques_3.html',anchor:'tuto-filmeuse'},
+  driver:{title:'Tutoriel · Fixer le driver',file:'tutos_animations_etapes_critiques_3.html',anchor:'tuto-driver'}
+};
+let done={};
+let curTask=null;
+
+function epiIcon(e){
+  return e.img ? `<img class="epi-img" src="${e.img}" alt="${e.n}">` : '<span class="epi-i">EPI</span>';
+}
+
+function tutoButton(s){
+  return s.tuto ? `<button class="tuto-btn" onclick="event.stopPropagation();openTuto('${s.tuto}')">Tutoriel</button>` : '';
+}
+
+function openTuto(key){
+  const t=tutos[key];
+  if(!t)return;
+  document.getElementById('tutoModalTitle').textContent=t.title;
+  document.getElementById('tutoFrame').src=t.file+'#'+t.anchor;
+  document.getElementById('tutoModal').classList.add('on');
+}
+
+function closeTuto(){
+  document.getElementById('tutoModal').classList.remove('on');
+  document.getElementById('tutoFrame').src='';
+}
+
+function openTask(id){
+  const t=D[id];if(!t)return;
+  curTask=id;
+  document.getElementById('home').style.display='none';
+  document.getElementById('taskpage').style.display='block';
+  document.getElementById('navT').textContent=t.title;
+  document.getElementById('backBtn').classList.add('on');
+  const total=t.steps.length;
+  const myDone=()=>t.steps.filter((_,i)=>done[id+'_'+i]).length;
+
+  document.getElementById('taskpage').innerHTML=`
+<div class="tp-hero" style="--task-accent:var(--g)">
+  <div class="tp-label">${t.label}</div>
+  <div class="tp-title">${t.title}</div>
+  <div class="tp-sub">${t.sub}</div>
+  <div class="tp-chips">${t.chips.map(c=>`<span class="tp-chip">${c}</span>`).join('')}</div>
+</div>
+<div class="epi-bar">
+  <div class="epi-bar-t">⚠️ EPI OBLIGATOIRES — AVANT DE COMMENCER</div>
+  <div class="epi-row">${t.epi.map(e=>`<div class="epi-pill">${epiIcon(e)}<span class="epi-n">${e.n}</span></div>`).join('')}</div>
+</div>
+<div class="prog-section">
+  <div class="prog-track"><div class="prog-fill" id="pf" style="width:${myDone()/total*100}%"></div></div>
+  <span class="prog-txt" id="pt">${myDone()} / ${total}</span>
+</div>
+<div class="step-grid">
+  ${t.steps.map((s,i)=>`
+  <div class="step-card ${s.type} ${done[id+'_'+i]?'done':''}" id="sc${i}" onclick="tapStep('${id}',${i},${total})">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="step-n" id="sn${i}" style="background:${s.type==='sec'?'var(--r)':s.type==='crit'?'var(--o)':'var(--g)'};color:${s.type==='sec'?'#fff':'#111'}">${done[id+'_'+i]?'✓':i+1}</div>
+    </div>
+    <div class="step-t">${s.t}</div>
+    <div class="step-d">${s.d}</div>
+    ${s.tags.length?`<div class="step-tags">${s.tags.map(tg=>`<span class="stag ${tagCls[tg.c]||'sb'}">${tg.l}</span>`).join('')}</div>`:''}
+    <div class="step-actions">
+      <button class="step-check ${done[id+'_'+i]?'done':''}" id="ck${i}" onclick="event.stopPropagation();tapStep('${id}',${i},${total})">${done[id+'_'+i]?'Fait':'Cocher'}</button>
+      ${tutoButton(s)}
+    </div>
+  </div>`).join('')}
+  <div class="full-card red">
+    <div class="fc-t red">En cas d'anomalie</div>
+    ${t.anomaly.map(a=>`<div class="fc-item red"><span>→</span><span>${a}</span></div>`).join('')}
+  </div>
+  <div class="full-card green">
+    <div class="fc-t green">✅ Points clés</div>
+    ${t.tips.map(tip=>`<div class="fc-item green"><span>→</span><span>${tip}</span></div>`).join('')}
+  </div>
+  <div class="pad"></div>
+</div>`;
+}
+
+function tapStep(id,i,total){
+  done[id+'_'+i]=!done[id+'_'+i];
+  const sc=document.getElementById('sc'+i);
+  const sn=document.getElementById('sn'+i);
+  const ck=document.getElementById('ck'+i);
+  const t=D[id];
+  const isDone=done[id+'_'+i];
+  sc.classList.toggle('done',isDone);
+  sn.textContent=isDone?'✓':i+1;
+  if(ck){
+    ck.textContent=isDone?'Fait':'Cocher';
+    ck.classList.toggle('done',isDone);
+  }
+  if(!isDone){
+    sn.style.background=t.steps[i].type==='sec'?'var(--r)':t.steps[i].type==='crit'?'var(--o)':'var(--g)';
+    sn.style.color=t.steps[i].type==='sec'?'#fff':'#111';
+  }
+  const myDone=t.steps.filter((_,j)=>done[id+'_'+j]).length;
+  const pf=document.getElementById('pf');
+  const pt=document.getElementById('pt');
+  if(pf)pf.style.width=(myDone/total*100)+'%';
+  if(pt)pt.textContent=myDone+' / '+total;
+}
+
+function goBack(){
+  document.getElementById('home').style.display='block';
+  document.getElementById('taskpage').style.display='none';
+  document.getElementById('navT').textContent='Guide Opérateur';
+  document.getElementById('backBtn').classList.remove('on');
+}
+
+function setCat(cat,el){
+  document.querySelectorAll('.cat').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('.tcard').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+  document.querySelectorAll('.sec-label').forEach(h=>{
+    h.style.display=(cat==='all'||h.dataset.cat===cat)?'':'none';
+  });
+}
+</script>
+</body>
+</html>

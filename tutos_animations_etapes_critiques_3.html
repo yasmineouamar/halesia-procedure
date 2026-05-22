@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#5A9E1B;--gl:#EAF3DE;--gd:#3A6E0A;--r:#DC2626;--rl:#FEE2E2;--o:#D97706;--ol:#FEF3C7;--b:#1A6AAB;--bl:#E6F1FB;--p:#7C3AED;--bg:#EFEFEA;--card:#fff;--bd:#E0E0D8;--tx:#111;--tx2:#444;--tx3:#888}
+body{font-family:'Inter',sans-serif;background:var(--bg);padding:16px}
+
+.page-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--tx3);margin-bottom:4px}
+.page-s{font-size:12px;color:var(--tx2);margin-bottom:20px}
+
+.anim-card{background:var(--card);border-radius:20px;margin-bottom:20px;overflow:hidden;border:2px solid var(--bd)}
+.anim-card.warn{border-color:#FCD34D;border-left:5px solid var(--o)}
+.anim-card.info{border-color:#B5D4F4;border-left:5px solid var(--b)}
+
+.card-hd{padding:13px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px}
+.hd-badge{font-size:10px;font-weight:800;padding:4px 10px;border-radius:20px}
+.bo{background:var(--ol);color:var(--o)}.bb{background:#E6F1FB;color:var(--b)}
+.hd-info{flex:1}
+.hd-title{font-size:15px;font-weight:800;color:var(--tx)}
+.hd-sub{font-size:11px;color:var(--tx3);margin-top:1px}
+.hd-ref{font-size:10px;font-weight:600;background:var(--bg);color:var(--tx3);padding:3px 8px;border-radius:20px}
+
+.anim-bg{background:#111;display:flex;align-items:center;justify-content:center;padding:20px;min-height:180px}
+
+.card-body{padding:14px 16px}
+.rule{font-size:14px;font-weight:800;margin-bottom:7px}
+.desc{font-size:12px;color:var(--tx2);line-height:1.65;margin-bottom:12px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.do{border-radius:12px;padding:9px 11px;font-size:12px;font-weight:600;display:flex;align-items:flex-start;gap:5px}
+.dok{background:var(--gl);border:1.5px solid #C0DD97;color:var(--gd)}
+.don{background:var(--rl);border:1.5px solid #FCA5A5;color:var(--r)}
+
+/* Animations filmeuse */
+@keyframes plateau-spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes film-wrap{0%{stroke-dashoffset:200}100%{stroke-dashoffset:0}}
+@keyframes film-layer{0%,100%{opacity:.3;r:28px}50%{opacity:.7;r:34px}}
+@keyframes film-layer2{0%,100%{opacity:.2;r:38px}50%{opacity:.5;r:44px}}
+@keyframes tension-ok{0%,100%{stroke-width:2;stroke:#5A9E1B}50%{stroke-width:3.5;stroke:#8FD44F}}
+@keyframes tension-ko{0%{stroke-width:2;stroke:#DC2626}40%{stroke-width:.5;stroke:#DC2626}50%{stroke-width:6;stroke:#DC2626}100%{stroke-width:2;stroke:#DC2626}}
+@keyframes check-seq{0%,15%{opacity:0;transform:scale(0)}20%,90%{opacity:1;transform:scale(1)}95%,100%{opacity:0}}
+@keyframes check-seq2{0%,30%{opacity:0;transform:scale(0)}35%,90%{opacity:1;transform:scale(1)}95%,100%{opacity:0}}
+@keyframes check-seq3{0%,45%{opacity:0;transform:scale(0)}50%,90%{opacity:1;transform:scale(1)}95%,100%{opacity:0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes scan-h{0%,100%{transform:translateY(0)}50%{transform:translateY(40px)}}
+@keyframes colis-center{0%,30%{transform:translateX(20px);opacity:.4}50%,80%{transform:translateX(0);opacity:1}90%,100%{transform:translateX(0);opacity:.4}}
+
+/* Animations driver */
+@keyframes screw-spin{0%{transform:rotate(0deg)}100%{transform:rotate(720deg)}}
+@keyframes screw-down{0%,100%{transform:translateY(-10px);opacity:0}30%,70%{transform:translateY(0);opacity:1}}
+@keyframes driver-place{0%,100%{transform:translateY(-8px);opacity:.3}40%,65%{transform:translateY(0);opacity:1}}
+@keyframes vis-appear{0%,35%{opacity:0;transform:scale(0)}55%,100%{opacity:1;transform:scale(1)}}
+@keyframes torque-arc{0%,100%{stroke-dashoffset:60}50%{stroke-dashoffset:0}}
+@keyframes center-mark{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes hand-screw{0%{transform:rotate(-15deg)}50%{transform:rotate(15deg)}100%{transform:rotate(-15deg)}}
+@keyframes pos-correct{0%,100%{fill:#D97706}50%{fill:#8FD44F}}
+</style>
+</head>
+<body>
+
+<div class="page-t">🎬 Nouvelles animations — Filmeuse & Driver</div>
+<div class="page-s">2 animations étapes critiques à intégrer dans le site opérateur</div>
+
+<!-- ══════════════════════════════════════
+     ANIMATION 1 : VÉRIFIER LA FILMEUSE
+══════════════════════════════════════ -->
+<div class="anim-card warn" id="tuto-filmeuse">
+  <div class="card-hd">
+    <span class="hd-badge bo">⚠ CRITIQUE</span>
+    <div class="hd-info">
+      <div class="hd-title">Vérifier la filmeuse avant utilisation</div>
+      <div class="hd-sub">Packaging Filmeuse — 3 points de contrôle obligatoires</div>
+    </div>
+    <span class="hd-ref">WI-06</span>
+  </div>
+
+  <div class="anim-bg">
+    <svg width="320" height="190" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="320" height="190" fill="#111" rx="12"/>
+
+      <!-- ── FILMEUSE centrale ── -->
+      <!-- Base -->
+      <rect x="100" y="120" width="120" height="14" rx="4" fill="#2A2A2A" stroke="#555" stroke-width="1.5"/>
+      <line x1="120" y1="134" x2="120" y2="155" stroke="#444" stroke-width="3"/>
+      <line x1="200" y1="134" x2="200" y2="155" stroke="#444" stroke-width="3"/>
+      <rect x="105" y="155" width="110" height="10" rx="3" fill="#222" stroke="#444" stroke-width="1"/>
+      <!-- Mât vertical -->
+      <rect x="153" y="50" width="14" height="72" rx="3" fill="#2A2A2A" stroke="#555" stroke-width="1.5"/>
+      <!-- Bras film -->
+      <rect x="167" y="58" width="35" height="10" rx="3" fill="#333" stroke="#666" stroke-width="1"/>
+
+      <!-- Plateau tournant -->
+      <g style="transform-origin:160px 127px;animation:plateau-spin 3s linear infinite">
+        <ellipse cx="160" cy="127" rx="42" ry="8" fill="none" stroke="#4DA6E8" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <line x1="118" y1="127" x2="202" y2="127" stroke="#4DA6E8" stroke-width=".5" opacity=".4"/>
+        <line x1="160" y1="119" x2="160" y2="135" stroke="#4DA6E8" stroke-width=".5" opacity=".4"/>
+      </g>
+
+      <!-- Colis sur plateau (centré) -->
+      <g style="animation:colis-center 4s ease-in-out infinite">
+        <rect x="138" y="104" width="44" height="24" rx="4" fill="#3A3A1A" stroke="#8B6914" stroke-width="1.5"/>
+        <text x="160" y="120" text-anchor="middle" font-family="Inter" font-size="8" fill="#8B6914" font-weight="700">COLIS</text>
+      </g>
+
+      <!-- Film qui s'enroule -->
+      <circle cx="160" cy="116" r="28" fill="none" stroke="#5A9E1B" stroke-width="1.5" stroke-dasharray="200" style="animation:film-wrap 3s linear infinite;opacity:.6"/>
+      <circle cx="160" cy="116" r="34" fill="none" stroke="#5A9E1B" stroke-width="1" stroke-dasharray="200" style="animation:film-layer 3s ease-in-out infinite;opacity:.35"/>
+      <circle cx="160" cy="116" r="40" fill="none" stroke="#5A9E1B" stroke-width=".7" style="animation:film-layer2 3s ease-in-out .5s infinite;opacity:.2"/>
+
+      <!-- Bobine film (sur bras) -->
+      <ellipse cx="195" cy="63" rx="8" ry="12" fill="#3A1A5A" stroke="#9B5CF6" stroke-width="1.5"/>
+      <text x="195" y="67" text-anchor="middle" font-family="Inter" font-size="7" fill="#C4B5FD">film</text>
+
+      <!-- ── 3 CHECKS SÉQUENTIELS ── -->
+
+      <!-- CHECK 1 : Film présent -->
+      <g style="animation:check-seq 4s ease-in-out infinite">
+        <rect x="14" y="28" width="76" height="42" rx="8" fill="#0A2A0A" stroke="#5A9E1B" stroke-width="1.5"/>
+        <text x="52" y="45" text-anchor="middle" font-family="Inter" font-size="9" fill="#8FD44F" font-weight="700">1. Film</text>
+        <text x="52" y="57" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B">présent ?</text>
+        <text x="52" y="68" text-anchor="middle" font-family="Inter" font-size="14">✅</text>
+        <line x1="90" y1="49" x2="100" y2="80" stroke="#5A9E1B" stroke-width="1" stroke-dasharray="3,2" opacity=".6"/>
+      </g>
+
+      <!-- CHECK 2 : Tension film -->
+      <g style="animation:check-seq2 4s ease-in-out infinite">
+        <rect x="122" y="14" width="76" height="42" rx="8" fill="#0A2A0A" stroke="#5A9E1B" stroke-width="1.5"/>
+        <text x="160" y="31" text-anchor="middle" font-family="Inter" font-size="9" fill="#8FD44F" font-weight="700">2. Tension</text>
+        <!-- Fil tension animé -->
+        <line x1="130" y1="42" x2="192" y2="42" stroke="#8FD44F" stroke-width="2" stroke-linecap="round" style="animation:tension-ok 1.5s ease-in-out infinite"/>
+        <text x="160" y="52" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B">régulière ?</text>
+        <text x="160" y="63" text-anchor="middle" font-family="Inter" font-size="14">✅</text>
+      </g>
+
+      <!-- CHECK 3 : Dispositif de coupe -->
+      <g style="animation:check-seq3 4s ease-in-out infinite">
+        <rect x="230" y="28" width="76" height="42" rx="8" fill="#0A2A0A" stroke="#5A9E1B" stroke-width="1.5"/>
+        <text x="268" y="42" text-anchor="middle" font-family="Inter" font-size="9" fill="#8FD44F" font-weight="700">3. Coupe</text>
+        <!-- Lame -->
+        <path d="M245 52 L268 48 L268 56 Z" fill="#8FD44F" opacity=".8"/>
+        <text x="268" y="63" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B">fonctionne ?</text>
+        <text x="268" y="72" text-anchor="middle" font-family="Inter" font-size="14">✅</text>
+        <line x1="230" y1="49" x2="220" y2="80" stroke="#5A9E1B" stroke-width="1" stroke-dasharray="3,2" opacity=".6"/>
+      </g>
+
+      <!-- Label résultat -->
+      <text x="160" y="178" text-anchor="middle" font-family="Inter" font-size="10" fill="#8FD44F" font-weight="700" style="animation:pulse 2s infinite">3/3 OK → Colis centré → Lancer le cycle</text>
+    </svg>
+  </div>
+
+  <div class="card-body">
+    <div class="rule">Les 3 vérifications obligatoires</div>
+    <div class="desc">Avant chaque cycle de filmage, 3 points doivent être vérifiés. Un film absent, une tension incorrecte ou un dispositif de coupe défaillant entraîne un filmage raté et une perte de temps.</div>
+    <div class="dos">
+      <div class="do dok">✅ Film bien chargé et déroulant librement</div>
+      <div class="do don">⛔ Jamais lancer sans vérifier le film</div>
+      <div class="do dok">✅ Tension réglée — ni trop lâche ni trop serrée</div>
+      <div class="do don">⛔ Tension incorrecte = filmage non conforme</div>
+      <div class="do dok">✅ Dispositif de coupe fonctionnel avant départ</div>
+      <div class="do don">⛔ Colis non centré = enroulement asymétrique</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ANIMATION 2 : FIXER LE DRIVER
+══════════════════════════════════════ -->
+<div class="anim-card info" id="tuto-driver">
+  <div class="card-hd">
+    <span class="hd-badge bb">⚙ CRITIQUE</span>
+    <div class="hd-info">
+      <div class="hd-title">Fixer le driver — Position centrale & vissage</div>
+      <div class="hd-sub">SILVA / TAXUS / OYAT — Vissage 4 vis M4×8</div>
+    </div>
+    <span class="hd-ref">WI-ASM-01/02/03</span>
+  </div>
+
+  <div class="anim-bg">
+    <svg width="320" height="200" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="320" height="200" fill="#111" rx="12"/>
+
+      <!-- ── PROFILÉ ── -->
+      <rect x="20" y="88" width="280" height="18" rx="4" fill="#2A2A2A" stroke="#555" stroke-width="1.5"/>
+
+      <!-- Mesure centre -->
+      <line x1="20" y1="78" x2="160" y2="78" stroke="#4DA6E8" stroke-width="1" stroke-dasharray="3,2" opacity=".6"/>
+      <line x1="160" y1="78" x2="300" y2="78" stroke="#4DA6E8" stroke-width="1" stroke-dasharray="3,2" opacity=".6"/>
+      <text x="90" y="74" text-anchor="middle" font-family="Inter" font-size="8" fill="#4DA6E8">← 140 mm →</text>
+      <text x="230" y="74" text-anchor="middle" font-family="Inter" font-size="8" fill="#4DA6E8">← 140 mm →</text>
+      <!-- Centre marker -->
+      <line x1="160" y1="68" x2="160" y2="88" stroke="#D97706" stroke-width="1.5" stroke-dasharray="2,2"/>
+      <text x="160" y="64" text-anchor="middle" font-family="Inter" font-size="9" fill="#D97706" font-weight="700" style="animation:center-mark 1.5s ease-in-out infinite">CENTRE</text>
+
+      <!-- ── DRIVER qui se pose ── -->
+      <g style="animation:driver-place 3s ease-in-out infinite">
+        <rect x="128" y="76" width="64" height="30" rx="6" fill="#1A3A5A" stroke="#4DA6E8" stroke-width="2"/>
+        <text x="160" y="88" text-anchor="middle" font-family="Inter" font-size="9" fill="#4DA6E8" font-weight="800">DRIVER</text>
+        <text x="160" y="100" text-anchor="middle" font-family="Inter" font-size="7" fill="#378ADD">LED Controller</text>
+
+        <!-- 4 trous de vis sur le driver -->
+        <circle cx="136" cy="82" r="3" fill="#0A1A2A" stroke="#4DA6E8" stroke-width="1"/>
+        <circle cx="184" cy="82" r="3" fill="#0A1A2A" stroke="#4DA6E8" stroke-width="1"/>
+        <circle cx="136" cy="100" r="3" fill="#0A1A2A" stroke="#4DA6E8" stroke-width="1"/>
+        <circle cx="184" cy="100" r="3" fill="#0A1A2A" stroke="#4DA6E8" stroke-width="1"/>
+      </g>
+
+      <!-- ── VIS qui s'insèrent une par une ── -->
+      <!-- Vis 1 haut gauche -->
+      <g style="animation:vis-appear 3s ease-in-out 0.3s infinite">
+        <circle cx="136" cy="82" r="5" fill="#8FD44F" stroke="#5A9E1B" stroke-width="1"/>
+        <line x1="134" y1="80" x2="138" y2="84" stroke="#3A6E0A" stroke-width="1.5"/>
+        <line x1="138" y1="80" x2="134" y2="84" stroke="#3A6E0A" stroke-width="1.5"/>
+      </g>
+      <!-- Vis 2 haut droite -->
+      <g style="animation:vis-appear 3s ease-in-out 0.7s infinite">
+        <circle cx="184" cy="82" r="5" fill="#8FD44F" stroke="#5A9E1B" stroke-width="1"/>
+        <line x1="182" y1="80" x2="186" y2="84" stroke="#3A6E0A" stroke-width="1.5"/>
+        <line x1="186" y1="80" x2="182" y2="84" stroke="#3A6E0A" stroke-width="1.5"/>
+      </g>
+      <!-- Vis 3 bas gauche -->
+      <g style="animation:vis-appear 3s ease-in-out 1.1s infinite">
+        <circle cx="136" cy="100" r="5" fill="#8FD44F" stroke="#5A9E1B" stroke-width="1"/>
+        <line x1="134" y1="98" x2="138" y2="102" stroke="#3A6E0A" stroke-width="1.5"/>
+        <line x1="138" y1="98" x2="134" y2="102" stroke="#3A6E0A" stroke-width="1.5"/>
+      </g>
+      <!-- Vis 4 bas droite -->
+      <g style="animation:vis-appear 3s ease-in-out 1.5s infinite">
+        <circle cx="184" cy="100" r="5" fill="#8FD44F" stroke="#5A9E1B" stroke-width="1"/>
+        <line x1="182" y1="98" x2="186" y2="102" stroke="#3A6E0A" stroke-width="1.5"/>
+        <line x1="186" y1="98" x2="182" y2="102" stroke="#3A6E0A" stroke-width="1.5"/>
+      </g>
+
+      <!-- ── TOURNEVIS / VISSEUSE ── -->
+      <g style="transform-origin:136px 60px;animation:hand-screw 1s ease-in-out infinite">
+        <rect x="128" y="30" width="16" height="50" rx="4" fill="#3A1A0A" stroke="#8B4914" stroke-width="1.5"/>
+        <rect x="133" y="78" width="6" height="16" rx="2" fill="#777"/>
+        <!-- Rotation indicator -->
+        <path d="M 136 20 A 12 12 0 0 1 148 32" fill="none" stroke="#D97706" stroke-width="1.5" stroke-linecap="round" style="animation:torque-arc 1s ease-in-out infinite"/>
+        <text x="136" y="22" text-anchor="middle" font-family="Inter" font-size="10" fill="#D97706">↻</text>
+      </g>
+
+      <!-- Labels séquence -->
+      <text x="50" y="145" text-anchor="middle" font-family="Inter" font-size="9" fill="#D97706" font-weight="700">① Trouver</text>
+      <text x="50" y="157" text-anchor="middle" font-family="Inter" font-size="9" fill="#D97706">le centre</text>
+      <rect x="20" y="161" width="60" height="1" fill="#D97706" opacity=".4"/>
+
+      <text x="160" y="145" text-anchor="middle" font-family="Inter" font-size="9" fill="#4DA6E8" font-weight="700">② Poser</text>
+      <text x="160" y="157" text-anchor="middle" font-family="Inter" font-size="9" fill="#4DA6E8">le driver</text>
+      <rect x="120" y="161" width="80" height="1" fill="#4DA6E8" opacity=".4"/>
+
+      <text x="270" y="145" text-anchor="middle" font-family="Inter" font-size="9" fill="#5A9E1B" font-weight="700">③ Visser</text>
+      <text x="270" y="157" text-anchor="middle" font-family="Inter" font-size="9" fill="#5A9E1B">4 vis M4×8</text>
+      <rect x="240" y="161" width="60" height="1" fill="#5A9E1B" opacity=".4"/>
+
+      <!-- Compteur vis -->
+      <text x="160" y="180" text-anchor="middle" font-family="Inter" font-size="11" fill="#8FD44F" font-weight="800" style="animation:pulse 2s infinite">4 vis serrées → Driver fixé ✓</text>
+
+      <!-- Attention position -->
+      <rect x="14" y="112" width="92" height="24" rx="6" fill="#1A2A1A" stroke="#5A9E1B" stroke-width="1"/>
+      <text x="60" y="123" text-anchor="middle" font-family="Inter" font-size="8" fill="#8FD44F" font-weight="600">⚠ Centre du profilé</text>
+      <text x="60" y="133" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B">pas en extrémité</text>
+
+      <rect x="214" y="112" width="92" height="24" rx="6" fill="#1A2A1A" stroke="#5A9E1B" stroke-width="1"/>
+      <text x="260" y="123" text-anchor="middle" font-family="Inter" font-size="8" fill="#8FD44F" font-weight="600">⚠ M4×8 uniquement</text>
+      <text x="260" y="133" text-anchor="middle" font-family="Inter" font-size="8" fill="#5A9E1B">pas d'autre taille</text>
+    </svg>
+  </div>
+
+  <div class="card-body">
+    <div class="rule">Les 3 règles de fixation</div>
+    <div class="desc">Le driver doit être positionné exactement au centre du profilé — ni à gauche ni à droite. Le vissage se fait avec 4 vis M4×8 uniquement, dans un ordre croisé pour éviter les contraintes.</div>
+    <div class="dos">
+      <div class="do dok">✅ Mesurer et marquer le centre avant de poser</div>
+      <div class="do don">⛔ Jamais poser le driver à l'œil</div>
+      <div class="do dok">✅ 4 vis M4×8 — serrage en croix</div>
+      <div class="do don">⛔ Mauvaise taille de vis = fixation instable</div>
+      <div class="do dok">✅ Vérifier que le driver est droit et stable</div>
+      <div class="do don">⛔ Driver de travers = câblage impossible</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showOnlyRequestedTuto(){
+  const id=window.location.hash.replace('#','');
+  if(!id)return;
+  document.querySelectorAll('.anim-card').forEach(card=>{
+    card.style.display=card.id===id?'block':'none';
+  });
+  const title=document.querySelector('.page-t');
+  const sub=document.querySelector('.page-s');
+  if(title)title.style.display='none';
+  if(sub)sub.style.display='none';
+  const selected=document.getElementById(id);
+  if(selected)selected.scrollIntoView({block:'start'});
+}
+showOnlyRequestedTuto();
+window.addEventListener('hashchange',showOnlyRequestedTuto);
+</script>
+</body>
+</html>
